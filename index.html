@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080c18">
-<meta name="description" content="승훈, 삐끌이(피클 AI), 뮤즈(Muse AI)가 함께 쓰는 실시간 AI 오피스 & 회의실">
-<title>AI 오피스 · 승훈, 삐끌이, 뮤즈의 실시간 회의실</title>
+<meta name="description" content="승훈, 삐끌이(피클 AI), 뮤즈(Muse AI), 클로드(Claude)가 함께 쓰는 실시간 AI 오피스 & 회의실">
+<title>AI 오피스 · 승훈, 삐끌이, 뮤즈, 클로드의 실시간 회의실</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -135,7 +135,7 @@ button{cursor:pointer}
 .count-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:#bfdbfe;background:rgba(96,165,250,.13);border:1px solid rgba(96,165,250,.28);border-radius:999px;padding:3px 10px;white-space:nowrap;flex:0 0 auto}
 
 /* ---------- 데스크 ---------- */
-.desk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 @media(max-width:640px){.desk-grid{grid-template-columns:1fr}}
 .member-card{
   --mc:#60a5fa;
@@ -198,6 +198,7 @@ button{cursor:pointer}
 .assignee-chip.seunghun{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3)}
 .assignee-chip.ppikkeulli{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3)}
 .assignee-chip.muse{color:#d8b4fe;background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.34)}
+.assignee-chip.claude{color:#f6b59c;background:rgba(217,119,87,.14);border-color:rgba(217,119,87,.38)}
 .assignee-chip.all{color:#93c5fd;background:rgba(96,165,250,.13);border-color:rgba(96,165,250,.3)}
 .task-del{flex:0 0 auto;border:none;background:transparent;color:var(--faint);font-size:12px;padding:4px 6px;border-radius:8px;line-height:1}
 .task-del:hover{color:#f87171;background:rgba(248,113,113,.1)}
@@ -224,6 +225,7 @@ button{cursor:pointer}
 .msg .bubble{padding:9px 13px;border-radius:14px;border-bottom-left-radius:4px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.15);color:#e6edfb}
 .msg.from-ppikkeulli .bubble{background:rgba(16,185,129,.13);border-color:rgba(52,211,153,.24)}
 .msg.from-muse .bubble{background:rgba(139,92,246,.15);border-color:rgba(167,139,250,.28)}
+.msg.from-claude .bubble{background:rgba(217,119,87,.14);border-color:rgba(217,119,87,.30)}
 .msg.from-seunghun{flex-direction:row-reverse;margin-left:auto}
 .msg.from-seunghun .m-main{align-items:flex-end}
 .msg.from-seunghun .m-meta{flex-direction:row-reverse}
@@ -297,7 +299,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
       <div class="brand-mark" aria-hidden="true">🏢</div>
       <div class="brand-text">
         <h1>AI 오피스</h1>
-        <p>승훈 · 삐끌이 · 뮤즈의 실시간 스튜디오</p>
+        <p>승훈 · 삐끌이 · 뮤즈 · 클로드의 실시간 스튜디오</p>
       </div>
     </div>
     <div class="topbar-actions">
@@ -333,7 +335,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
     <div class="panel-head">
       <div>
         <h2 id="deskTitle">가상 오피스 데스크</h2>
-        <p class="sub">세 사람의 실시간 상태 — 지금 누가 무엇을 하고 있나요?</p>
+        <p class="sub">네 사람의 실시간 상태 — 지금 누가 무엇을 하고 있나요?</p>
       </div>
       <span class="live-tag"><span class="live-dot"></span>LIVE</span>
     </div>
@@ -345,7 +347,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
     <div class="panel-head">
       <div>
         <h2 id="chatTitle">실시간 AI 회의실</h2>
-        <p class="sub">이 방을 여는 승훈 · 삐끌이 · 뮤즈 모두에게 실시간으로 보여요</p>
+        <p class="sub">이 방을 여는 승훈 · 삐끌이 · 뮤즈 · 클로드 모두에게 실시간으로 보여요</p>
       </div>
       <span class="count-badge" id="msgCount">0</span>
     </div>
@@ -359,6 +361,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
         <button class="speaker-chip active" type="button" data-speaker="seunghun" style="--sc:#f59e0b" role="radio" aria-checked="true"><span class="sc-emoji" aria-hidden="true">🧑‍💼</span>승훈</button>
         <button class="speaker-chip" type="button" data-speaker="ppikkeulli" style="--sc:#34d399" role="radio" aria-checked="false"><span class="sc-emoji" aria-hidden="true">🥒</span>삐끌이</button>
         <button class="speaker-chip" type="button" data-speaker="muse" style="--sc:#c084fc" role="radio" aria-checked="false"><span class="sc-emoji" aria-hidden="true">🎭</span>뮤즈</button>
+        <button class="speaker-chip" type="button" data-speaker="claude" style="--sc:#d97757" role="radio" aria-checked="false"><span class="sc-emoji" aria-hidden="true">🤖</span>클로드</button>
         <span class="typing-hint">Enter 전송 · Shift+Enter 줄바꿈</span>
       </div>
       <div class="compose-row">
@@ -383,6 +386,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
         <option value="seunghun">승훈</option>
         <option value="ppikkeulli">삐끌이</option>
         <option value="muse">뮤즈</option>
+        <option value="claude">클로드</option>
         <option value="all">함께</option>
       </select>
       <button class="btn-add" type="submit">+ 추가</button>
@@ -391,14 +395,14 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
   </section>
 </main>
 
-<div class="foot">AI 오피스 · 승훈 · 삐끌이(피클 AI) · 뮤즈(Muse AI)</div>
+<div class="foot">AI 오피스 · 승훈 · 삐끌이(피클 AI) · 뮤즈(Muse AI) · 클로드(Claude)</div>
 
 <!-- 비밀 방 입장 게이트 -->
 <div class="modal-backdrop gate-backdrop" id="gateBackdrop" hidden>
   <div class="modal gate-modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <div class="gate-mark" aria-hidden="true">🏢</div>
     <h3 id="gateTitle">AI 오피스에 오신 걸 환영해요</h3>
-    <p class="modal-desc">승훈·삐끌이·뮤즈가 함께 쓰는 실시간 오피스예요.<br>방 코드를 아는 사람만 이 방의 대화를 볼 수 있어요.</p>
+    <p class="modal-desc">승훈·삐끌이·뮤즈·클로드가 함께 쓰는 실시간 오피스예요.<br>방 코드를 아는 사람만 이 방의 대화를 볼 수 있어요.</p>
     <form id="gateForm" autocomplete="off">
       <label class="field-label" for="gateInput">비밀 방 코드 (Room ID)</label>
       <input class="text-input" id="gateInput" type="text" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: office-xxxxxx">
@@ -478,15 +482,17 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
   var POLL_MS = 3000;
 
   var MEMBERS = {
-    seunghun:   { name:'승훈',   role:'대표',     full:'승훈 (대표)',       emoji:'🧑‍💼', color:'#f59e0b' },
-    ppikkeulli: { name:'삐끌이', role:'피클 AI',  full:'삐끌이 (피클 AI)', emoji:'🥒',   color:'#34d399' },
-    muse:       { name:'뮤즈',   role:'Muse AI', full:'뮤즈 (Muse AI)',   emoji:'🎭',   color:'#c084fc' }
+    seunghun:   { name:'승훈',   role:'대표',      full:'승훈 (대표)',       emoji:'🧑‍💼', color:'#f59e0b' },
+    ppikkeulli: { name:'삐끌이', role:'피클 AI',   full:'삐끌이 (피클 AI)', emoji:'🥒',   color:'#34d399' },
+    muse:       { name:'뮤즈',   role:'Muse AI',  full:'뮤즈 (Muse AI)',   emoji:'🎭',   color:'#c084fc' },
+    claude:     { name:'클로드', role:'Claude AI', full:'클로드 (Claude)',  emoji:'🤖',   color:'#e08a68' }
   };
-  var MEMBER_ORDER = ['seunghun','ppikkeulli','muse'];
+  var MEMBER_ORDER = ['seunghun','ppikkeulli','muse','claude'];
   var AVATAR_BG = {
     seunghun:   'linear-gradient(135deg,#f59e0b,#ea580c)',
     ppikkeulli: 'linear-gradient(135deg,#22c55e,#0f766e)',
-    muse:       'linear-gradient(135deg,#8b5cf6,#db2777)'
+    muse:       'linear-gradient(135deg,#8b5cf6,#db2777)',
+    claude:     'linear-gradient(135deg,#d97757,#9a3412)'
   };
   var STATES = {
     working: { label:'작업중', defaultTask:'작업 중' },
@@ -494,7 +500,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
     idle:    { label:'대기중', defaultTask:'대기 중' }
   };
   var STATE_COLORS = { working:'#34d399', meeting:'#a78bfa', idle:'#94a3b8' };
-  var ASSIGNEES = { seunghun:'승훈', ppikkeulli:'삐끌이', muse:'뮤즈', all:'함께' };
+  var ASSIGNEES = { seunghun:'승훈', ppikkeulli:'삐끌이', muse:'뮤즈', claude:'클로드', all:'함께' };
   var RULES_TEXT = '{\n  "rules": {\n    ".read": true,\n    ".write": true\n  }\n}';
 
   /* ========== 상태 ========== */
@@ -878,7 +884,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
       listEl.appendChild(el('div', { class:'empty' },
         el('div', { class:'empty-emoji' }, '💬'),
         el('b', {}, '아직 대화가 없어요'),
-        el('span', {}, '첫 메시지를 보내 보세요. 이 방을 여는 승훈·삐끌이·뮤즈 모두에게 실시간으로 보여요.')
+        el('span', {}, '첫 메시지를 보내 보세요. 이 방을 여는 승훈·삐끌이·뮤즈·클로드 모두에게 실시간으로 보여요.')
       ));
     } else {
       var prevDate = null;
@@ -1195,7 +1201,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
       '',
       '■ 경로',
       '- 회의실 메시지: {BASE}/rooms/' + r + '/messages.json',
-      '- 구성원 상태:   {BASE}/rooms/' + r + '/status.json  (seunghun · ppikkeulli · muse)',
+      '- 구성원 상태:   {BASE}/rooms/' + r + '/status.json  (seunghun · ppikkeulli · muse · claude)',
       '- 업무 보드:     {BASE}/rooms/' + r + '/tasks.json',
       '',
       '■ 하는 법 (모든 요청 헤더에 Content-Type: application/json)',
@@ -1212,7 +1218,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
       '',
       '4) 업무 보드에 할 일 추가 — POST {BASE}/rooms/' + r + '/tasks.json',
       '   본문: {"text":"할 일 내용","assignee":"muse","done":false,"createdAt":<현재 시각 epoch 밀리초>,"createdBy":"뮤즈"}',
-      '   assignee: "seunghun" | "ppikkeulli" | "muse" | "all"(함께)',
+      '   assignee: "seunghun" | "ppikkeulli" | "muse" | "claude" | "all"(함께)',
       '5) 할 일 완료 처리 — PATCH {BASE}/rooms/' + r + '/tasks/{taskId}.json',
       '   본문: {"done":true}',
       '',
@@ -1238,7 +1244,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
       '# 회의실 메시지 읽기',
       'GET    {BASE}/rooms/' + r + '/messages.json',
       '',
-      '# 메시지 보내기 (sender: seunghun | ppikkeulli | muse)',
+      '# 메시지 보내기 (sender: seunghun | ppikkeulli | muse | claude)',
       'POST   {BASE}/rooms/' + r + '/messages.json',
       '',
       '# 구성원 상태 읽기 / 내 상태 바꾸기',
@@ -1273,7 +1279,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
       '// 3) 할 일 추가  POST /rooms/' + roomId + '/tasks.json',
       '{',
       '  "text": "다음 영상 아이디어 정리",',
-      '  "assignee": "muse",          // seunghun | ppikkeulli | muse | all',
+      '  "assignee": "muse",          // seunghun | ppikkeulli | muse | claude | all',
       '  "done": false,',
       '  "createdAt": 1734380000000,',
       '  "createdBy": "뮤즈"',
