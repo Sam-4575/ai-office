@@ -216,6 +216,19 @@ h1,h2,h3,p{margin:0}
 }
 .movebtn:hover:not(:disabled){border-color:#b9cde2;color:var(--text);background:#f6faff}
 .movebtn:disabled{opacity:.3;cursor:default}
+.dsp-table td.vehsel{white-space:nowrap}
+.vsel{
+  border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:11px;font-weight:800;
+  background:#fff;color:var(--text);width:100%;max-width:88px;
+}
+.vsel:focus{outline:none;border-color:#7fc2d8;box-shadow:0 0 0 3px rgba(14,116,144,.10)}
+.veh-sep.over td{background:#fff1f0;border-left-color:#dc2626 !important}
+.chip-mini.manual{color:#8a4b00;background:#fff1d6}
+.warn-strip{
+  display:flex;align-items:center;gap:8px;background:#fdecea;border:1px solid #f3cfcb;border-radius:11px;
+  padding:9px 11px;margin-bottom:10px;font-size:11.5px;font-weight:700;color:#a1251b;line-height:1.5;
+}
+.warn-strip svg{width:16px;height:16px;flex:0 0 16px;color:#b91c1c}
 .auto-note{
   display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f2f8ff;border:1px solid #dbeaf9;border-radius:11px;
   padding:8px 11px;margin-bottom:8px;font-size:11.5px;font-weight:700;color:#0e5c8f;line-height:1.45;
@@ -228,11 +241,9 @@ h1,h2,h3,p{margin:0}
   font-weight:800;font-size:12px;color:var(--text);
 }
 .dsp-table tr.veh-sep.sienna td{border-left-color:#6d28d9;background:#f7f4ff}
-.dsp-table tr.veh-sep.taxi td{border-left-color:#d97706;background:#fff8ec}
 .dsp-table tr.veh-sep .sep-r{float:right;font-weight:800;color:var(--muted);font-size:11.5px}
 .dsp-table tr.veh-sep .sep-r b{color:var(--text);font-variant-numeric:tabular-nums}
 .dsp-table tr.veh-sep small{font-weight:700;color:var(--muted);font-size:11px}
-.taxi-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#9a5b06;background:#fdf1de;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
 @keyframes flash{0%{background:#fff4d6}60%{background:#fffaf0}100%{background:transparent}}
 .chip-mini{
   display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#0b4a63;
@@ -691,7 +702,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
       </div>
 
       <div class="auto-note">
-        <span><b>규칙 기반 자동 배차</b> — 시간·호텔 순서로 차량 1·2에 자동 배정하고, 정원 초과분은 <b>협업 차량(택시 등)</b>으로 분리합니다.</span>
+        <span><b>규칙 기반 자동 배차</b> — 시간·호텔 순서로 차량 1·2에 자동 배정하고, 정원이 차면 <b>잔여 0석·마감</b>으로 표시합니다.</span>
         <span class="ai-chip">AI 동선 최적화 = 상위(프리미엄) 옵션 · 비용 추가</span>
       </div>
 
@@ -791,7 +802,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
         <ul>
           <li><b>규칙 기반 자동 배차</b> — 시간·호텔 순서로 차량 1·2 자동 배정</li>
           <li><b>수동 동선 조정 (↑↓)</b> — 현장에서 바로 순서 변경</li>
-          <li><b>정원 초과 시 협업 차량(택시 등)</b> 자동 분리</li>
+          <li><b>차량 정원·마감 관리</b> — 잔여 0석 표시, 정원 초과 경고</li>
           <li><b>선택형 거래처 미수금</b> — 현장결제형 / 정산형</li>
           <li>예약 현황(오늘~7일/이번달/다음달) · 3개 상품 · 원화/달러 병기</li>
         </ul>
@@ -998,7 +1009,6 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     for(var i=0;i<VEHICLES.length;i++) if(VEHICLES[i].id === id) return VEHICLES[i];
     return VEHICLES[0];
   }
-  var TAXI_ID = 'taxi';
   var HOTELS = {
     A:{ kr:'A리조트', en:'Resort A' },
     B:{ kr:'B호텔',   en:'Hotel B' },
@@ -1042,7 +1052,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
   }
 
   var BOOKINGS = [
-    /* 오늘 — 오전 호핑 9명 / 오후 시내 10명 / 공항 23명(차량 20 + 협업 3) */
+    /* 오늘 — 오전 호핑 9명 / 오후 시내 10명 / 공항 20명(차량 만석) */
     mk(0, 'hop',  'A여행사', 5, 2, 0, 1, 'A', true,  false),
     mk(0, 'hop',  'B투어',   2, 0, 0, 0, 'C', false, false),
     mk(0, 'city', 'C투어',   4, 1, 0, 0, 'B', false, false),
@@ -1051,7 +1061,6 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     mk(0, 'air',  'A여행사', 9, 0, 0, 0, 'A', false, false),
     mk(0, 'air',  '직접예약', 5, 0, 0, 0, 'B', true,  false),
     mk(0, 'air',  'C투어',   6, 0, 0, 0, 'C', false, false),
-    mk(0, 'air',  'B투어',   3, 0, 0, 0, 'M', false, false),
     /* +1일 */
     mk(1, 'hop',  'B투어',   4, 1, 0, 0, 'B', false, false),
     mk(1, 'city', 'A여행사', 6, 0, 0, 1, 'A', false, true),
@@ -1101,6 +1110,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     arMode:'A', arReveal:false,
     formProd:'hop', flashId:null,
     order:{},                       /* "날짜|상품" → 예약 id 동선 순서 (수동 ↑↓ 저장) */
+    veh:{},                         /* 예약 id → 수동 차량 지정 (car1 / car2) */
     changes:[
       { at:'08:42', id:1042, kr:'#1042 B투어 호텔 변경 · B호텔 → C리조트 (픽업 08:30)', en:'#1042 B Tour hotel changed · Hotel B → Resort C (pick-up 8:30 AM)' },
       { at:'09:15', id:1048, kr:'#1048 C투어 인원 변경 · 5명 → 6명 (차량 2 만석)', en:'#1048 C Tour pax changed · 5 → 6 (Vehicle 2 full)' }
@@ -1256,11 +1266,11 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     var key = dkey(TODAY);
     el('heroProds').innerHTML = PRODUCTS.map(function(p){
       var used = usedOn(key, p.id);
-      var taxi = taxiPaxOn(key, p.id);
+      var over = overPaxOn(key, p.id);
       var left = Math.max(0, VEH_CAP - used);
       var pct = Math.min(100, Math.round(used / VEH_CAP * 100));
       var cls = 'prod', tag = '<span class="tag ok">' + left + '석 남음</span>';
-      if(taxi > 0){ cls += ' full'; tag = '<span class="tag bad">협업 ' + taxi + '명</span>'; }
+      if(over > 0){ cls += ' full'; tag = '<span class="tag bad">정원 초과 ' + over + '명</span>'; }
       else if(left <= 0){ cls += ' full'; tag = '<span class="tag bad">차량 만석</span>'; }
       else if(pct >= 80){ cls += ' warm'; tag = '<span class="tag warn">' + left + '석</span>'; }
       return '<div class="' + cls + '">' +
@@ -1321,28 +1331,45 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     return stops;
   }
 
-  /* 고정 차량 정원에 순서대로 채우고, 넘치는 정류장은 협업 차량으로 */
+  /* 고정 차량 정원에 순서대로 채우고, 넘치는 정류장은 정원 초과로 표시(수동 조정 필요) */
   function planFor(dateKey, prodId){
     var p = prod(prodId), stops = stopsFor(dateKey, prodId);
-    var byVeh = { car1:[], car2:[], taxi:[] };
-    var load = { car1:0, car2:0 };
+    var byVeh = {}, load = {};
+    VEHICLES.forEach(function(v){ byVeh[v.id] = []; load[v.id] = 0; });
     var total = 0;
     stops.forEach(function(stop){
       var n = stop.ids.reduce(function(s,id){ var b = findBooking(id); return s + (b ? pax(b) : 0); }, 0);
       stop.pax = n;
+
+      /* 수동 차량 지정이 있으면 그 차량으로 */
+      var forced = state.veh[stop.ids[0]];
+      if(forced && !stop.ids.every(function(id){ return state.veh[id] === forced; })) forced = null;
+
       var target = null;
-      for(var i=0;i<VEHICLES.length;i++){
-        var v = VEHICLES[i];
-        if(load[v.id] + n <= v.cap){ target = v.id; break; }
+      if(forced){ target = forced; }
+      else {
+        for(var i=0;i<VEHICLES.length;i++){
+          var v = VEHICLES[i];
+          if(load[v.id] + n <= v.cap){ target = v.id; break; }
+        }
       }
-      if(!target) target = TAXI_ID;
+      if(!target){
+        /* 어느 차량에도 들어가지 않으면 가장 여유 있는 차량에 넣고 정원 초과로 보여줌 */
+        var best = VEHICLES[0];
+        VEHICLES.forEach(function(v){
+          if(v.cap - load[v.id] > best.cap - load[best.id]) best = v;
+        });
+        target = best.id;
+      }
       stop.veh = target;
       byVeh[target].push(stop);
-      if(target !== TAXI_ID) load[target] += n;
+      load[target] += n;
       total += n;
     });
-    var taxiPax = byVeh.taxi.reduce(function(s,st){ return s + st.pax; }, 0);
-    return { prod:p, stops:stops, byVeh:byVeh, load:load, total:total, taxiPax:taxiPax };
+
+    var over = {};
+    VEHICLES.forEach(function(v){ over[v.id] = Math.max(0, load[v.id] - v.cap); });
+    return { prod:p, stops:stops, byVeh:byVeh, load:load, over:over, total:total };
   }
 
   /* 수동 동선 조정 — 정류장을 위/아래로 옮기면 차량 배정도 다시 계산됨 */
@@ -1362,7 +1389,11 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     return true;
   }
 
-  function taxiPaxOn(dateKey, prodId){ return planFor(dateKey, prodId).taxiPax; }
+  function overPaxOn(dateKey, prodId){
+    var plan = planFor(dateKey, prodId), over = 0;
+    VEHICLES.forEach(function(v){ over += plan.over[v.id]; });
+    return over;
+  }
 
   function memoOf(group, lang){
     var agencies = [], infants = 0, guides = 0, onsite = 0;
@@ -1399,6 +1430,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     var pos = plan.stops.indexOf(stop);
     var atStart = pos === 0;
     var atEnd = pos === plan.stops.length - 1;
+    var manual = !!state.veh[stop.ids[0]];
     var move = function(dir, label, dis){
       return '<button type="button" class="movebtn" data-move="' + p.id + '|' + stop.hotel + '|' + vehId + '|' + dir + '"' +
         (dis ? ' disabled' : '') + ' aria-label="' + label + '">' + (dir < 0 ? '↑' : '↓') + '</button>';
@@ -1407,11 +1439,19 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
       '<td data-l="' + (lang === 'kr' ? '순서' : '#') + '" class="idx">' + (i + 1) + '</td>' +
       '<td data-l="' + (lang === 'kr' ? '장소' : 'Point') + '" class="place">' +
         (lang === 'kr' ? HOTELS[stop.hotel].kr : HOTELS[stop.hotel].en) +
-        (vehId === TAXI_ID ? '<span class="taxi-badge">' + (lang === 'kr' ? '택시' : 'taxi') + '</span>' : '') +
-        (changed ? '<span class="chip-mini">' + (lang === 'kr' ? '변경' : 'changed') + '</span>' : '') + '</td>' +
+        (changed ? '<span class="chip-mini">' + (lang === 'kr' ? '변경' : 'changed') + '</span>' : '') +
+        (manual ? '<span class="chip-mini manual">' + (lang === 'kr' ? '수동' : 'manual') + '</span>' : '') + '</td>' +
       '<td data-l="' + (lang === 'kr' ? '시간' : 'Time') + '" class="time">' + timeLabel(p.pick[stop.hotel], lang) + '</td>' +
       '<td data-l="' + (lang === 'kr' ? '인원' : 'Pax') + '" class="pax">' + stop.pax + '</td>' +
       '<td data-l="' + (lang === 'kr' ? '메모' : 'Note') + '" class="memo">' + esc(memoOf(grp, lang)) + '</td>' +
+      '<td data-l="' + (lang === 'kr' ? '차량' : 'Vehicle') + '" class="vehsel">' +
+        '<select class="vsel" data-vsel="' + p.id + '|' + stop.hotel + '" aria-label="' + (lang === 'kr' ? '차량 이동' : 'Move vehicle') + '">' +
+          '<option value=""' + (manual ? '' : ' selected') + '>' + (lang === 'kr' ? '자동' : 'Auto') + '</option>' +
+          VEHICLES.map(function(v){
+            return '<option value="' + v.id + '"' + (manual && v.id === vehId ? ' selected' : '') + '>' +
+              (lang === 'kr' ? v.kr : v.en) + '</option>';
+          }).join('') +
+        '</select></td>' +
       '<td data-l="' + (lang === 'kr' ? '동선' : 'Route') + '" class="move">' +
         move(-1, lang === 'kr' ? '위로' : 'Move up', atStart) + move(1, lang === 'kr' ? '아래로' : 'Move down', atEnd) +
       '</td></tr>';
@@ -1419,56 +1459,65 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
 
   function renderDispatch(){
     var lang = state.lang, todayKey = dkey(TODAY);
-    var html = '';
+    var html = '', warns = [];
 
     PRODUCTS.forEach(function(p){
       var plan = planFor(todayKey, p.id);
       if(!plan.stops.length) return;
 
-      html += '<table class="tbl dsp-table"><thead><tr>' +
+      VEHICLES.forEach(function(v){
+        var over = plan.over[v.id];
+        if(over) warns.push((lang === 'kr'
+          ? p.kr + ' · ' + v.kr + ' 정원 초과 ' + over + '명'
+          : p.en + ' · ' + v.en + ' over capacity by ' + over));
+      });
+
+      html += '<table class="tbl dsp-table" data-prod="' + p.id + '"><thead><tr>' +
         '<th>' + (lang === 'kr' ? '순서' : '#') + '</th>' +
         '<th>' + (lang === 'kr' ? '픽업 장소' : 'Pick-up point') + '</th>' +
         '<th>' + (lang === 'kr' ? '시간' : 'Time') + '</th>' +
         '<th class="num">' + (lang === 'kr' ? '인원' : 'Pax') + '</th>' +
         '<th>' + (lang === 'kr' ? '메모' : 'Note') + '</th>' +
+        '<th>' + (lang === 'kr' ? '차량' : 'Vehicle') + '</th>' +
         '<th class="num">' + (lang === 'kr' ? '동선' : 'Route') + '</th>' +
         '</tr></thead><tbody>' +
-        '<tr class="veh-sep"><td colspan="6">' + (lang === 'kr' ? p.kr + ' ' + p.dep : p.en + ' ' + p.dep) +
+        '<tr class="veh-sep"><td colspan="7">' + (lang === 'kr' ? p.kr + ' ' + p.dep : p.en + ' ' + p.dep) +
           '<span class="sep-r">' + (lang === 'kr' ? '합계 ' : 'Total ') + '<b>' + plan.total + '</b>' +
-          (lang === 'kr' ? '명' : ' pax') +
-          (plan.taxiPax ? (lang === 'kr' ? ' · 협업 ' + plan.taxiPax + '명' : ' · partner ' + plan.taxiPax) : '') + '</span></td></tr>';
+          (lang === 'kr' ? '명 / 차량 ' + VEH_CAP + '석' : ' pax / ' + VEH_CAP + ' seats') + '</span></td></tr>';
 
       VEHICLES.forEach(function(v){
         var list = plan.byVeh[v.id];
         if(!list.length) return;
-        html += '<tr class="veh-sep ' + v.id + '"><td colspan="6">' +
+        var over = plan.over[v.id];
+        html += '<tr class="veh-sep ' + v.id + (over ? ' over' : '') + '"><td colspan="7">' +
           (lang === 'kr'
             ? v.driver + ' · ' + v.kr + ' <small>(' + v.capLabel + ')</small>'
             : v.driverEn + ' · ' + v.en + ' <small>(' + v.capLabelEn + ')</small>') +
           '<span class="sep-r">' + (lang === 'kr' ? '합계 ' : 'Total ') + '<b>' + plan.load[v.id] + '</b>' +
           (lang === 'kr' ? '명' : ' pax') + ' · ' +
-          (lang === 'kr' ? '잔여 ' + (v.cap - plan.load[v.id]) + '석' : (v.cap - plan.load[v.id]) + ' seats left') + '</span></td></tr>';
+          (over
+            ? '<span style="color:#b91c1c;font-weight:800">' + (lang === 'kr' ? '정원 초과 ' + over + '명' : 'over ' + over) + '</span>'
+            : (lang === 'kr' ? '잔여 ' + (v.cap - plan.load[v.id]) + '석' : (v.cap - plan.load[v.id]) + ' seats left')) +
+          '</span></td></tr>';
         list.forEach(function(stop, i){ html += stopRow(p, plan, stop, i, lang, v.id); });
       });
-
-      if(plan.byVeh.taxi.length){
-        html += '<tr class="veh-sep taxi"><td colspan="6">' +
-          (lang === 'kr' ? '협업 차량 (택시 등) <small>고정 차량 정원 초과분</small>' : 'Partner vehicle (taxi etc.) <small>over fixed capacity</small>') +
-          '<span class="sep-r">' + (lang === 'kr' ? '초과 ' : 'Over ') + '<b>' + plan.taxiPax + '</b>' +
-          (lang === 'kr' ? '명' : ' pax') + '</span></td></tr>';
-        plan.byVeh.taxi.forEach(function(stop, i){ html += stopRow(p, plan, stop, i, lang, TAXI_ID); });
-      }
 
       html += '</tbody></table>';
     });
 
     if(!html){
       html = '<div class="empty">' + (lang === 'kr' ? '오늘 배차할 예약이 없습니다. 상단 + 새 예약 추가로 등록해 보세요.' : 'No pick-ups scheduled today. Add a booking to start.') + '</div>';
+    } else if(warns.length){
+      html = '<div class="warn-strip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.6 3.2 19.4h17.6L12 4.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4M12 16.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>' +
+        (lang === 'kr' ? '차량 정원 초과 — ' + warns.join(' / ') + '. ↑↓ 순서 또는 차량 이동으로 조정하세요.'
+                       : 'Over capacity — ' + warns.join(' / ') + '. Use ↑↓ or vehicle move.') +
+        '</span></div>' + html;
     }
+
     el('dispatchTable').innerHTML = html;
     el('dspSub').textContent = state.lang === 'kr'
-      ? '호텔·인원을 바꾸면 자동으로 다시 배차됩니다. ↑↓로 현장 동선을 직접 고치세요.'
-      : 'Hotel or pax changes re-assign vehicles automatically. Use ↑↓ to fix the route on site.';
+      ? '호텔·인원을 바꾸면 자동으로 다시 배차됩니다. ↑↓와 차량 이동으로 현장 동선을 직접 고치세요.'
+      : 'Hotel or pax changes re-assign automatically. Use ↑↓ and vehicle move to fix the route.';
     renderDispatchEditor();
     renderChangeLog();
   }
@@ -1532,8 +1581,10 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
         var list = plan.byVeh[v.id];
         if(!list.length) return;
         lines.push(' ▸ ' + (lang === 'kr'
-          ? v.kr + ' · ' + v.driver + ' (' + v.capLabel + ') — ' + plan.load[v.id] + '명'
-          : v.en + ' · ' + v.driverEn + ' (' + v.capLabelEn + ') — ' + plan.load[v.id] + ' pax'));
+          ? v.kr + ' · ' + v.driver + ' (' + v.capLabel + ') — ' + plan.load[v.id] + '명' +
+            (plan.over[v.id] ? ' / 정원 초과 ' + plan.over[v.id] + '명' : '')
+          : v.en + ' · ' + v.driverEn + ' (' + v.capLabelEn + ') — ' + plan.load[v.id] + ' pax' +
+            (plan.over[v.id] ? ' / over ' + plan.over[v.id] : '')));
         list.forEach(function(stop){
           var grp = stop.ids.map(findBooking).filter(Boolean);
           lines.push('    · ' + timeLabel(p.pick[stop.hotel], lang) + ' ' +
@@ -1541,22 +1592,12 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
             (lang === 'kr' ? '명' : ' pax') + ' (' + memoOf(grp, lang) + ')');
         });
       });
-
-      if(plan.byVeh.taxi.length){
-        lines.push(' ▸ ' + (lang === 'kr' ? '협업 차량(택시 등) — ' + plan.taxiPax + '명' : 'Partner vehicle (taxi) — ' + plan.taxiPax + ' pax'));
-        plan.byVeh.taxi.forEach(function(stop){
-          var grp = stop.ids.map(findBooking).filter(Boolean);
-          lines.push('    · ' + timeLabel(p.pick[stop.hotel], lang) + ' ' +
-            (lang === 'kr' ? HOTELS[stop.hotel].kr : HOTELS[stop.hotel].en) + ' ' + stop.pax +
-            (lang === 'kr' ? '명' : ' pax') + ' (' + memoOf(grp, lang) + ')');
-        });
-      }
     });
 
     lines.push('');
     lines.push(lang === 'kr'
-      ? '※ 규칙 자동 배차 · 당일 변경 ' + state.changes.length + '건 반영 · ↑↓ 수동 동선 조정 가능'
-      : '※ Rule-based auto dispatch · ' + state.changes.length + ' changes applied · manual route with ↑↓');
+      ? '※ 규칙 자동 배차 · 당일 변경 ' + state.changes.length + '건 반영 · ↑↓/차량 이동 수동 조정 가능'
+      : '※ Rule-based auto dispatch · ' + state.changes.length + ' changes applied · manual route/vehicle');
     return lines.join('\n');
   }
 
@@ -1732,7 +1773,8 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
       var plan = planFor(todayKey, p.id);
       total += used;
       var st = slotStatus(p);
-      var mix = '차량1 ' + plan.load.car1 + ' · 차량2 ' + plan.load.car2 + (plan.taxiPax ? ' · 협업 ' + plan.taxiPax : '');
+      var mix = '차량1 ' + plan.load.car1 + ' · 차량2 ' + plan.load.car2 +
+        (plan.over.car1 + plan.over.car2 ? ' · 정원 초과 ' + (plan.over.car1 + plan.over.car2) : '');
       return '<div class="logline">' +
         '<span class="ll">' + p.kr + ' <small>출발 ' + p.dep + ' · ' + mix + '</small></span>' +
         '<span class="lr">' + used + '명 <span class="pill ' + st.cls + '">' + st.label + '</span></span>' +
@@ -1833,6 +1875,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     state.arReveal = false;
     state.filter = 'week';
     state.order = {};
+    state.veh = {};
     seq = 1040;
     guestSeq = 0;
     Array.prototype.forEach.call(document.querySelectorAll('[data-filter]'), function(c){
@@ -1855,6 +1898,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     state.flashId = null;
     state.arReveal = false;
     state.order = {};
+    state.veh = {};
     renderAll();
     toast('샘플 데이터를 복원했습니다. 처음 상태로 다시 체험해 보세요.');
   }
@@ -2116,6 +2160,33 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
   });
 
   document.addEventListener('change', function(e){
+    var vsel = e.target.closest('[data-vsel]');
+    if(vsel){
+      var parts = vsel.getAttribute('data-vsel').split('|');
+      var prodId = parts[0], hk = parts[1], todayKey = dkey(TODAY);
+      var stopIds = [];
+      stopsFor(todayKey, prodId).forEach(function(st){
+        if(st.hotel === hk) st.ids.forEach(function(id){ stopIds.push(id); });
+      });
+      if(!stopIds.length) return;
+      if(vsel.value){
+        stopIds.forEach(function(id){ state.veh[id] = vsel.value; });
+      } else {
+        stopIds.forEach(function(id){ delete state.veh[id]; });
+      }
+      renderDispatch();
+      renderHero();
+      if(!vsel.value){
+        toast('자동 배차로 되돌렸습니다.');
+        return;
+      }
+      var plan = planFor(todayKey, prodId);
+      var v = vehicle(vsel.value);
+      toast('#' + stopIds.join(', #') + ' ' + v.kr + '(으)로 이동' +
+        (plan.over[vsel.value] ? ' · 정원 초과 ' + plan.over[vsel.value] + '명 — 순서를 더 조정하세요' : ''));
+      return;
+    }
+
     var hotelSel = e.target.closest('[data-hotel]');
     if(hotelSel){
       var id = parseInt(hotelSel.getAttribute('data-hotel'), 10);
@@ -2164,6 +2235,13 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     var b = findBooking(id); if(!b) return;
     var cur = pax(b), next = cur + delta;
     if(next < 1){ toast('인원은 최소 1명입니다.'); return; }
+    var others = BOOKINGS.filter(function(x){
+      return x.date === b.date && x.slot === b.slot && x.id !== b.id;
+    }).reduce(function(s,x){ return s + pax(x); }, 0);
+    if(others + next > VEH_CAP){
+      toast('차량 정원 ' + VEH_CAP + '석 초과 · 잔여 ' + Math.max(0, VEH_CAP - others) + '석');
+      return;
+    }
     if(next > cur){
       b.adults += (next - cur);
     } else {
@@ -2176,9 +2254,9 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     addChange(b.id, '#' + b.id + ' ' + b.agency + ' 인원 변경 · ' + cur + '명 → ' + next + '명',
       '#' + b.id + ' ' + AGENCY_EN[b.agency] + ' pax changed · ' + cur + ' → ' + next);
     renderAll();
-    var taxi = taxiPaxOn(b.date, b.slot);
+    var over = overPaxOn(b.date, b.slot);
     toast('#' + b.id + ' 인원 ' + next + '명으로 변경 · 배차표·카톡 문구 반영' +
-      (taxi ? ' · 초과 ' + taxi + '명은 협업 차량(택시 등)' : ''));
+      (over ? ' · 차량 정원 초과 ' + over + '명 · 조정 필요' : ''));
     clearFlash();
   }
 
@@ -2187,6 +2265,12 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     var n = formNums(), dateKey = el('mDate').value || dkey(TODAY), p = prod(state.formProd);
     var guests = n.adults + n.children + n.infants;
     if(guests < 1){ toast('인원을 1명 이상 입력해 주세요.'); return; }
+
+    var usedNow = usedOn(dateKey, p.id);
+    if(usedNow + guests > VEH_CAP){
+      toast('차량 정원 ' + VEH_CAP + '석 · ' + dayLabel(dateKey) + ' 잔여 ' + Math.max(0, VEH_CAP - usedNow) + '석이라 마감입니다.');
+      return;
+    }
 
     seq += 1;
     var b = {
@@ -2210,10 +2294,10 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
 
     renderAll();
     closeModal();
-    var taxi = taxiPaxOn(dateKey, p.id);
+    var over = overPaxOn(dateKey, p.id);
     toast('예약 등록 완료 · #' + b.id + ' ' + p.kr + ' ' + dayLabel(dateKey) + ' ' + guests + '명 (' +
       usedOn(dateKey, p.id) + '/' + VEH_CAP + ') · ' + money(amount(b)) +
-      (taxi ? ' · 초과 ' + taxi + '명 협업 차량 배차' : ''));
+      (over ? ' · 차량 정원 초과 ' + over + '명 · 조정 필요' : ''));
 
     el('mAdult').value = 2; el('mChild').value = 0; el('mInfant').value = 0; el('mGuide').value = 0;
     el('mOnsite').checked = false;
