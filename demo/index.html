@@ -1028,7 +1028,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     arMode:'A', arReveal:false,
     formProd:'hop', flashId:null,
     changes:[
-      { at:'08:42', id:1042, kr:'#1042 B투어 호텔 변경 · B호텔 → C리조트 (픽업 08:30)', en:'#1042 B Tour hotel changed · Hotel B → Resort C (pick-up 08:30)' },
+      { at:'08:42', id:1042, kr:'#1042 B투어 호텔 변경 · B호텔 → C리조트 (픽업 08:30)', en:'#1042 B Tour hotel changed · Hotel B → Resort C (pick-up 8:30 AM)' },
       { at:'09:15', id:1047, kr:'#1047 C투어 인원 변경 · 5명 → 6명 (만석)', en:'#1047 C Tour pax changed · 5 → 6 (full)' }
     ]
   };
@@ -2007,7 +2007,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
 
     if(dateKey === dkey(TODAY)){
       addChange(b.id, '#' + b.id + ' ' + b.agency + ' 당일 예약 추가 · ' + p.short + ' ' + guests + '명',
-        '#' + b.id + ' ' + AGENCY_EN[b.agency] + ' same-day booking · ' + p.short + ' ' + guests + ' pax');
+        '#' + b.id + ' ' + AGENCY_EN[b.agency] + ' same-day booking · ' + p.en + ' ' + guests + ' pax');
       state.flashId = b.id;
     }
 
