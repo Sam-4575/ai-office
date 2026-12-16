@@ -545,6 +545,10 @@ footer{margin-top:18px;text-align:center;color:var(--faint);font-size:11.5px;lin
     if(off === 1) return '내일';
     return (d.getMonth()+1) + '/' + d.getDate() + '(' + WEEK[d.getDay()] + ')';
   }
+  function groupLabel(k){
+    var off = offsetOf(k), wd = WEEK[parseKey(k).getDay()];
+    return off <= 1 ? dayLabel(k) + ' \u00b7 ' + shortDate(k) + '(' + wd + ')' : shortDate(k) + '(' + wd + ')';
+  }
   function money(n){ return '$' + n.toLocaleString('en-US'); }
 
   var SLOTS = [
@@ -738,7 +742,7 @@ footer{margin-top:18px;text-align:center;color:var(--faint);font-size:11.5px;lin
           '</tr>';
       }).join('');
       return '<div class="dategroup">' +
-        '<div class="dg-head"><span class="dg-date">' + dayLabel(k) + ' · ' + shortDate(k) + '(' + WEEK[parseKey(k).getDay()] + ')</span>' +
+        '<div class="dg-head"><span class="dg-date">' + groupLabel(k) + '</span>' +
         '<span class="dg-meta">' + list.length + '건 · ' + totalPax + '명 · ' + money(totalAmt) + '</span></div>' +
         '<table class="tbl"><thead><tr>' +
         '<th>타임</th><th>거래처</th><th>호텔 / 픽업</th><th>인원</th><th class="num">금액</th><th>결제</th><th class="num">예약</th>' +
