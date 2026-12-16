@@ -965,7 +965,7 @@ footer{margin-top:18px;text-align:center;color:var(--faint);font-size:11.5px;lin
       html += '<div class="veh-head"><span style="color:var(--text)">' +
         (lang==='kr' ? s.vehicle + ' · ' + s.driver : s.vehicleEn + ' · ' + s.driverEn) +
         ' <span>· ' + (lang==='kr' ? s.kr : s.en) + ' ' + s.dep + '</span></span>' +
-        '<span>' + t.totalPax + ' ' + vehTotal + ' ' + t.people + ' · ' + t.seatLeft + ' ' + Math.max(0, s.cap - vehTotal) + '</span></div>';
+        '<span>' + t.totalPax + ' ' + vehTotal + (lang==='kr' ? '명' : ' ' + t.people) + ' · ' + t.seatLeft + ' ' + Math.max(0, s.cap - vehTotal) + '</span></div>';
 
       html += '<table class="tbl dsp-table"><thead><tr>' +
         '<th>' + t.veh + '</th><th>' + t.place + '</th><th>' + t.time + '</th><th class="num">' + t.pax + '</th><th>' + t.memo + '</th>' +
@@ -1001,7 +1001,8 @@ footer{margin-top:18px;text-align:center;color:var(--faint);font-size:11.5px;lin
     el('dispatchEditor').innerHTML = list.map(function(b){
       return '<div class="edit-row">' +
         '<div class="who"><b>#' + b.id + ' · ' + esc(b.agency) + '</b>' +
-          '<small>' + slot(b.slot).kr + ' · ' + (lang==='kr' ? '' : slot(b.slot).en + ' · ') + '#' + b.id + '</small></div>' +
+          '<small>' + (lang==='kr' ? slot(b.slot).kr : slot(b.slot).en) + ' · #' + b.id +
+            '</small></div>' +
         '<select data-hotel="' + b.id + '" aria-label="호텔 변경">' +
           hotelOpts().map(function(k){
             return '<option value="' + k + '"' + (k === b.hotel ? ' selected' : '') + '>' + (lang==='kr' ? HOTELS[k].kr : HOTELS[k].en) + '</option>';
