@@ -436,7 +436,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
   background:#e5f6fa;border:1px solid #c6e7f0;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;color:#0b5f76;
 }
 .pickup-preview b{font-size:15px;font-variant-numeric:tabular-nums}
-.check{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted);padding-top:20px}
+.check{grid-column:1 / -1;display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:var(--muted);background:#f6fafc;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
 .check input{width:17px;height:17px;accent-color:#0e7490}
 .form-foot{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px}
 .form-foot .est{font-size:11.5px;color:var(--muted);font-weight:800}
@@ -904,7 +904,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     formProd:'hop', flashId:null,
     changes:[
       { at:'08:42', id:1042, kr:'#1042 B투어 호텔 변경 · B호텔 → C리조트 (픽업 08:30)', en:'#1042 B Tour hotel changed · Hotel B → Resort C (pick-up 08:30)' },
-      { at:'09:15', id:1046, kr:'#1046 C투어 인원 변경 · 5명 → 6명 (만석)', en:'#1046 C Tour pax changed · 5 → 6 (full)' }
+      { at:'09:15', id:1047, kr:'#1047 C투어 인원 변경 · 5명 → 6명 (만석)', en:'#1047 C Tour pax changed · 5 → 6 (full)' }
     ]
   };
 
@@ -1048,7 +1048,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
       var pct = Math.min(100, Math.round(used / p.cap * 100));
       var cls = 'prod', tag = '<span class="tag ok">' + left + '석 남음</span>';
       if(left <= 0){ cls += ' full'; tag = '<span class="tag bad">마감</span>'; }
-      else if(pct >= 75){ cls += ' warm'; tag = '<span class="tag warn">' + left + '석</span>'; }
+      else if(pct >= 80){ cls += ' warm'; tag = '<span class="tag warn">' + left + '석</span>'; }
       return '<div class="' + cls + '">' +
         '<div class="prod-top"><b>' + p.kr + '</b><span>' + p.dep + '</span></div>' +
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
