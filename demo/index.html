@@ -388,6 +388,58 @@ h1,h2,h3,p{margin:0}
 }
 .paytoggle.is-unpaid{border-color:#f4d6b0;background:var(--warn-bg);color:var(--warn)}
 
+/* ================= utility bar / plans ================= */
+.utilbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(90deg,#fffaf0,#fff 62%);border:1px solid #f2e2c5;border-left:4px solid var(--amber);
+  border-radius:14px;padding:10px 13px;margin-bottom:12px;box-shadow:0 6px 16px rgba(180,120,20,.07);
+}
+.util-note{display:flex;align-items:flex-start;gap:8px;font-size:12px;font-weight:700;color:#7a5210;line-height:1.45;min-width:0}
+.util-note b{color:#b45309}
+.util-note svg{width:15px;height:15px;flex:0 0 15px;margin-top:1px;color:#d97706}
+.util-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ulink{border:0;background:transparent;color:#0e5c8f;font-size:11.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+.ulink:hover{color:#0b4a63}
+.btn.danger{background:linear-gradient(135deg,#dc2626,#b91c1c);box-shadow:0 8px 18px rgba(185,28,28,.24)}
+.btn.ghost.danger-ghost{color:#b91c1c;border-color:#f0cfcd}
+.btn.ghost.danger-ghost:hover{color:#991b1b;border-color:#e3b3b0;background:#fdf5f4}
+.btn.tiny{padding:6px 10px;font-size:11.5px;border-radius:9px}
+
+.plans{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 16px 16px}
+.plans-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.plans-head h2{font-size:15px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.plans-head h2::before{content:"";width:4px;height:16px;border-radius:3px;background:linear-gradient(#f59e0b,#dc2626);flex:0 0 4px}
+.plans-head p{font-size:11.5px;color:var(--faint);font-weight:700}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{position:relative;border:1px solid var(--line);border-radius:15px;padding:15px 15px 16px;background:#fbfdff;min-width:0}
+.plan.ext{background:linear-gradient(160deg,#f2f8ff,#fff 58%);border-color:#cfe0f6;box-shadow:0 10px 26px rgba(29,78,216,.08)}
+.plan-badge{display:inline-flex;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#e6f1fb;color:#0e5c8f}
+.plan.ext .plan-badge{background:#e7edff;color:#2b3fa8}
+.plan-tag{position:absolute;top:13px;right:13px;font-size:10px;font-weight:800;color:#8a4b00;background:#fff1d6;border:1px solid #f6d79a;border-radius:999px;padding:2px 7px}
+.plan-price{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:8px 0 1px}
+.plan-price small{font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.plan li{font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:7px;line-height:1.45}
+.plan li b{color:var(--text);font-weight:800}
+.plan li::before{content:"\2713";color:#0e7490;font-weight:900;font-size:11px;margin-top:1px;flex:0 0 auto}
+.plan.ext li::before{color:#2b3fa8}
+.plans-note{font-size:11px;color:var(--faint);font-weight:600;margin-top:12px;line-height:1.6}
+.ar-empty{margin-bottom:10px;border:1px dashed #d5e2f2;background:#f8fbff;border-radius:12px;padding:12px;text-align:center;font-size:12px;font-weight:700;color:var(--muted);line-height:1.5}
+
+/* ================= confirm modal ================= */
+.modal.confirm{justify-content:center;align-items:center;padding:18px}
+.confirm-panel{
+  position:relative;width:min(430px,100%);background:#fff;border-radius:18px;padding:22px 20px 18px;
+  box-shadow:0 26px 64px rgba(6,24,44,.32);transform:translateY(10px) scale(.98);opacity:0;
+  transition:.2s cubic-bezier(.2,.85,.25,1);
+}
+.modal.is-open .confirm-panel{transform:none;opacity:1}
+.confirm-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#fdecea;color:#b91c1c;margin-bottom:12px}
+.confirm-icon svg{width:22px;height:22px}
+.confirm-panel h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.confirm-panel p{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:8px;line-height:1.6}
+.confirm-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+
 /* ================= toast ================= */
 .toast{
   position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:80;
@@ -489,6 +541,11 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
   .tbl td[data-l=""]::before{content:""}
   .edit-row{grid-template-columns:minmax(0,1fr) 96px auto;gap:6px}
   .tab{padding:10px 11px;font-size:12.5px}
+  .utilbar{padding:9px 11px;gap:8px}
+  .util-note{font-size:11.5px}
+  .util-actions{width:100%;justify-content:space-between}
+  .plan-grid{grid-template-columns:1fr}
+  .plans{padding:15px 12px 14px}
   .modal{justify-content:stretch;align-items:flex-end}
   .modal-panel{width:100%;height:auto;max-height:92dvh;border-radius:20px 20px 0 0;transform:translateY(24px)}
   .modal.is-open .modal-panel{transform:none}
@@ -531,6 +588,18 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     </div>
   </header>
 
+  <!-- ================= 유틸리티 바: 안내 + 샘플 제어 ================= -->
+  <div class="utilbar">
+    <div class="util-note">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.7"/><path d="M12 8.2v.2M12 11.2v4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>업체 환경(정산 주기·배차 항목·양식)에 맞게 <b>커스터마이징 가능</b>합니다 <b>(맞춤 수정 시 별도 비용 추가)</b></span>
+    </div>
+    <div class="util-actions">
+      <button class="ulink" type="button" id="plansBtn">요금제 안내</button>
+      <button class="btn ghost sm danger-ghost" type="button" id="clearBtn">샘플 데이터 일괄 삭제</button>
+      <button class="ulink" type="button" id="restoreBtn">샘플 복원</button>
+    </div>
+  </div>
   <!-- ================== 오늘의 운영 보드 (10초 훅) ================== -->
   <section class="hero" aria-label="오늘의 운영 요약">
     <div class="hero-top">
@@ -659,8 +728,42 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     </section>
   </main>
 
+  <!-- ================= 요금제 안내 ================= -->
+  <section class="plans" id="plans" aria-label="요금제별 제공 기능 안내">
+    <div class="plans-head">
+      <h2>요금제별 제공 기능 안내</h2>
+      <p>업체 규모·운영 방식에 맞춰 고르세요 · 월 이용료 예시, 부가세 별도</p>
+    </div>
+    <div class="plan-grid">
+      <article class="plan">
+        <span class="plan-badge">기본형</span>
+        <div class="plan-price">월 10만원대 <small>/ 월</small></div>
+        <ul>
+          <li><b>오늘의 차량배차판</b> — 당일 변경 즉시 반영</li>
+          <li><b>선택형 거래처 미수금</b> — 현장결제형 / 15일·말일 정산형</li>
+          <li><b>예약 현황</b> — 오늘~7일 / 이번달 / 다음달</li>
+          <li>호핑·시내·공항 3개 상품, 원화/달러 병기</li>
+        </ul>
+      </article>
+      <article class="plan ext">
+        <span class="plan-badge">확장형</span>
+        <span class="plan-tag">정산·연동 포함</span>
+        <div class="plan-price">월 15~20만원대 <small>/ 월</small></div>
+        <ul>
+          <li><b>기본형 전체 기능 포함</b></li>
+          <li><b>정산서 출력</b> — 거래처별·기간별</li>
+          <li><b>기사님 카톡 전송 문구</b> 자동 생성·복사</li>
+          <li><b>데일리 리포트·직원 정산</b> (Paid/Unpaid)</li>
+          <li>맞춤 필드·배차 항목 추가 (별도 견적)</li>
+        </ul>
+      </article>
+    </div>
+    <p class="plans-note">※ 표시 금액은 플랜 예시이며 실제 견적은 업체 규모·상품 수·연동 범위에 따라 달라집니다. 업체 환경(정산 주기·배차 항목·양식)에 맞게 커스터마이징 가능하며, 맞춤 수정 시 별도 비용이 추가됩니다.</p>
+  </section>
+
   <footer>
     투어온 데모 (가상 샘플) · 샘플 데이터 기반 체험 데모 (실제 예약·결제 없음)<br>
+    업체 환경(정산 주기·배차 항목·양식)에 맞게 커스터마이징 가능합니다 (맞춤 수정 시 별도 비용 추가)<br>
     예약 · 선택형 미수금 · 데일리 리포트 · 한·영 차량배차 — 투어 운영 통합 화면
   </footer>
 </div>
@@ -734,8 +837,8 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
           <b id="mPickup">08:10</b>
         </div>
         <div class="field">
-          <label for="mName">예약자명 (샘플)</label>
-          <input type="text" id="mName" placeholder="예) 샘플 예약자" value="샘플 예약자">
+          <label for="mName">예약자명 (게스트 표기)</label>
+          <input type="text" id="mName" placeholder="예) 게스트 A" value="게스트 A">
         </div>
         <label class="check" for="mOnsite">
           <input type="checkbox" id="mOnsite">
@@ -746,6 +849,19 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
           <button class="btn" type="submit">예약 등록</button>
         </div>
       </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal confirm" id="confirmRoot" aria-hidden="true">
+  <div class="modal-veil" data-close-c></div>
+  <div class="confirm-panel" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <div class="confirm-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7.5h14M9.5 7.5V5.6c0-.6.5-1.1 1.1-1.1h2.8c.6 0 1.1.5 1.1 1.1v1.9M7 7.5l.8 11.1c.1.8.7 1.4 1.5 1.4h5.4c.8 0 1.4-.6 1.5-1.4L17 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10.4 11v5.6M13.6 11v5.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+    <h3 id="cTitle">샘플 데이터를 모두 지울까요?</h3>
+    <p>샘플 예약·미수금·배차·변경 기록이 모두 사라집니다. 지운 뒤 바로 옆 <b>샘플 복원</b>을 누르면 되돌릴 수 있습니다.</p>
+    <div class="confirm-actions">
+      <button class="btn ghost" type="button" data-close-c>취소</button>
+      <button class="btn danger" type="button" id="confirmClear">모두 삭제</button>
     </div>
   </div>
 </div>
@@ -831,6 +947,13 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
 
   /* ============================ 예약 샘플 데이터 ============================ */
   var seq = 1040;
+  var guestSeq = 0;                 /* 게스트 A, 게스트 B … 번호 기반 표기만 사용 */
+  function guestLabel(n){
+    return '게스트 ' + String.fromCharCode(65 + (n % 26));
+  }
+  function peekGuest(){ return guestLabel(guestSeq); }
+  function nextGuest(){ var g = guestLabel(guestSeq); guestSeq += 1; return g; }
+
   function mk(off, prodId, agency, adults, children, infants, guides, hotel, paid, onsite){
     seq += 1;
     return {
@@ -838,6 +961,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
       date: dkey(addDays(TODAY, off)),
       slot: prodId,
       agency: agency,
+      guest: nextGuest(),
       adults: adults, children: children, infants: infants, guides: guides,
       hotel: hotel,
       paid: !!paid,
@@ -907,6 +1031,19 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
       { at:'09:15', id:1047, kr:'#1047 C투어 인원 변경 · 5명 → 6명 (만석)', en:'#1047 C Tour pax changed · 5 → 6 (full)' }
     ]
   };
+
+  /* 샘플 원본 보관 — '샘플 데이터 일괄 삭제' 후 '샘플 복원'으로 되돌림 */
+  var SEED = null;
+  function takeSeed(){
+    SEED = {
+      bookings: JSON.parse(JSON.stringify(BOOKINGS)),
+      staff: JSON.parse(JSON.stringify(STAFF)),
+      changes: JSON.parse(JSON.stringify(state.changes)),
+      seq: seq,
+      guestSeq: guestSeq
+    };
+  }
+  takeSeed();
 
   /* ============================ 유틸 ============================ */
   function pax(b){ return b.adults + b.children + b.infants; }
@@ -1150,7 +1287,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     });
 
     if(!html){
-      html = '<div class="empty">' + (lang === 'kr' ? '오늘 배차할 예약이 없습니다.' : 'No pick-ups scheduled today.') + '</div>';
+      html = '<div class="empty">' + (lang === 'kr' ? '오늘 배차할 예약이 없습니다. 상단 + 새 예약 추가로 등록해 보세요.' : 'No pick-ups scheduled today. Add a booking to start.') + '</div>';
     }
     el('dispatchTable').innerHTML = html;
     el('dspSub').textContent = state.lang === 'kr'
@@ -1165,7 +1302,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     var list = bookingsOn(todayKey).slice().sort(function(a,b){
       return (prodOrder(a.slot) - prodOrder(b.slot)) || (a.id - b.id);
     });
-    if(!list.length){ el('dispatchEditor').innerHTML = '<div class="empty">오늘 예약이 없습니다.</div>'; return; }
+    if(!list.length){ el('dispatchEditor').innerHTML = '<div class="empty" style="padding:14px 6px;font-size:11.5px">오늘 예약이 없습니다. 상단 + 새 예약 추가로 등록해 보세요.</div>'; return; }
 
     el('dispatchEditor').innerHTML = list.map(function(b){
       var p = prod(b.slot);
@@ -1256,6 +1393,8 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     }
 
     var head = '';
+    var empty = BOOKINGS.length ? '' :
+      '<div class="ar-empty">등록된 예약이 없습니다.<br>상단 <b>+ 새 예약 추가</b>로 직접 손님 정보를 입력해 보세요.</div>';
     if(state.arMode === 'B'){
       head = '<div class="ar-reveal-note"><span>조회 중 · 정산일 조회 모드</span>' +
         '<button class="btn ghost sm" type="button" id="arHideBtn">금액 다시 숨기기</button></div>';
@@ -1298,7 +1437,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
         '</div>';
     }).join('');
 
-    body.innerHTML = head + summary + agencies +
+    body.innerHTML = head + empty + summary + agencies +
       '<p class="hint">입금 확인을 체크하면 미수금 잔액이 즉시 차감됩니다. 현장결제 건은 미수금과 분리해 따로 집계합니다.</p>';
 
     syncPayboxStyle();
@@ -1356,7 +1495,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
         var p = prod(b.slot), h = HOTELS[b.hotel];
         return '<tr>' +
           '<td data-l="상품" class="strong nw">' + prodPill(b) + '</td>' +
-          '<td data-l="거래처" class="nw">' + esc(b.agency) + '</td>' +
+          '<td data-l="거래처" class="nw">' + esc(b.agency) + '<div class="sub">' + esc(b.guest || '게스트') + '</div></td>' +
           '<td data-l="호텔 / 픽업"><span class="nw">' + h.kr + '</span>' +
             '<div class="sub">' + (b.hotel === 'M' ? '현장 미팅' : '픽업 ' + pickup(b)) + '</div></td>' +
           '<td data-l="인원">성인 ' + b.adults + ' · 아동 ' + b.children + ' · 유아 ' + b.infants +
@@ -1467,12 +1606,57 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     el('mDate').value = dkey(TODAY);
+    el('mName').value = peekGuest();
     setTimeout(function(){ el('mAdult').focus(); }, 120);
   }
   function closeModal(){
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+  }
+
+  /* ============================ 샘플 삭제 · 복원 ============================ */
+  var confirmRoot = el('confirmRoot');
+  function openConfirm(){
+    confirmRoot.classList.add('is-open');
+    confirmRoot.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeConfirm(){
+    confirmRoot.classList.remove('is-open');
+    confirmRoot.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function clearSamples(){
+    BOOKINGS.length = 0;
+    state.changes.length = 0;
+    state.flashId = null;
+    state.arReveal = false;
+    state.filter = 'week';
+    seq = 1040;
+    guestSeq = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-filter]'), function(c){
+      c.classList.toggle('is-active', c.getAttribute('data-filter') === 'week');
+    });
+    renderAll();
+    toast('샘플 데이터를 모두 지웠습니다. 상단 + 새 예약 추가로 직접 손님 정보를 입력해 보세요.');
+  }
+
+  function restoreSamples(){
+    if(!SEED) return;
+    BOOKINGS.length = 0;
+    SEED.bookings.forEach(function(b){ BOOKINGS.push(JSON.parse(JSON.stringify(b))); });
+    STAFF.length = 0;
+    SEED.staff.forEach(function(s){ STAFF.push(JSON.parse(JSON.stringify(s))); });
+    state.changes.length = 0;
+    SEED.changes.forEach(function(c){ state.changes.push(JSON.parse(JSON.stringify(c))); });
+    seq = SEED.seq;
+    guestSeq = SEED.guestSeq;
+    state.flashId = null;
+    state.arReveal = false;
+    renderAll();
+    toast('샘플 데이터를 복원했습니다. 처음 상태로 다시 체험해 보세요.');
   }
 
   function renderFormOptions(){
@@ -1550,12 +1734,29 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
   /* ============================ 이벤트 ============================ */
   el('openAdd').addEventListener('click', openModal);
   el('printBtn').addEventListener('click', printStatement);
+  el('clearBtn').addEventListener('click', openConfirm);
+  el('restoreBtn').addEventListener('click', restoreSamples);
+  el('plansBtn').addEventListener('click', function(){
+    var p = el('plans');
+    if(p) p.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  el('confirmClear').addEventListener('click', function(){
+    closeConfirm();
+    clearSamples();
+  });
+
+  confirmRoot.addEventListener('click', function(e){
+    if(e.target.closest('[data-close-c]')) closeConfirm();
+  });
 
   modal.addEventListener('click', function(e){
     if(e.target.closest('[data-close]')) closeModal();
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    if(e.key === 'Escape'){
+      if(modal.classList.contains('is-open')) closeModal();
+      if(confirmRoot.classList.contains('is-open')) closeConfirm();
+    }
   });
 
   el('copyBtn').addEventListener('click', function(){
@@ -1787,6 +1988,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     seq += 1;
     var b = {
       id: seq, date: dateKey, slot: p.id, agency: el('mAgency').value,
+      guest: nextGuest(),
       adults: n.adults, children: n.children, infants: n.infants, guides: n.guides,
       hotel: el('mHotel').value, paid: false, onsite: el('mOnsite').checked
     };
@@ -1810,6 +2012,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
 
     el('mAdult').value = 2; el('mChild').value = 0; el('mInfant').value = 0; el('mGuide').value = 0;
     el('mOnsite').checked = false;
+    el('mName').value = peekGuest();
     syncFormPreview();
     if(dateKey === dkey(TODAY)) clearFlash();
   });
