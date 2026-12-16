@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c18">
+<meta name="description" content="승훈, 삐끌이(피클 AI), 뮤즈(Muse AI)가 함께 쓰는 실시간 AI 오피스 & 회의실">
+<title>AI 오피스 · 승훈, 삐끌이, 뮤즈의 실시간 회의실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#080c18;
+  --panel:rgba(19,28,52,.80);
+  --line:rgba(148,163,184,.16);
+  --line-strong:rgba(148,163,184,.30);
+  --text:#e8eefc;
+  --muted:#93a3c2;
+  --faint:#64748b;
+  --accent:#60a5fa;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --violet:#a78bfa;
+  --danger:#f87171;
+  --radius:18px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  color:var(--text);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 600px at 12% -10%, rgba(96,165,250,.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(168,85,247,.14), transparent 55%),
+    radial-gradient(800px 600px at 50% 120%, rgba(16,185,129,.10), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(148,163,184,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 75%);
+}
+body.modal-open{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none !important}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.36)}
+::-webkit-scrollbar-track{background:transparent}
+::selection{background:rgba(96,165,250,.35)}
+
+/* ---------- 상단 바 ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(8,12,24,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,rgba(96,165,250,.28),rgba(168,85,247,.28));border:1px solid rgba(148,163,184,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 22px rgba(59,130,246,.18);flex:0 0 auto}
+.brand-text h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.brand-text p{margin:2px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.conn-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);white-space:nowrap}
+.conn-dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.conn-live{color:#6ee7b7;border-color:rgba(52,211,153,.32);background:rgba(52,211,153,.09)}
+.conn-live .conn-dot{background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.55);animation:pulseG 1.8s infinite}
+.conn-polling{color:#fcd34d;border-color:rgba(251,191,36,.32);background:rgba(251,191,36,.08)}
+.conn-polling .conn-dot{background:#fbbf24;animation:blink 1.2s infinite}
+.conn-connecting{color:#93c5fd;border-color:rgba(96,165,250,.28)}
+.conn-connecting .conn-dot{background:#60a5fa;animation:blink 1s infinite}
+.conn-offline{color:#fca5a5;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+.conn-offline .conn-dot{background:#f87171}
+@keyframes pulseG{0%{box-shadow:0 0 0 0 rgba(52,211,153,.5)}70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.chip-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;font-weight:650;color:#cfe0ff;transition:.15s;max-width:220px}
+.chip-btn:hover{border-color:var(--line-strong);background:rgba(255,255,255,.06)}
+.chip-key{font-size:10.5px;font-weight:800;color:#93c5fd;background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.3);border-radius:6px;padding:1px 6px;flex:0 0 auto}
+#roomCodeLabel{font-family:var(--mono);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:12px;font-weight:650;font-size:13px;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--line-strong);background:rgba(255,255,255,.08)}
+.btn-primary{background:linear-gradient(135deg,#4f46e5,#8b5cf6);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(99,102,241,.36)}
+.btn-primary:hover{filter:brightness(1.08);background:linear-gradient(135deg,#4f46e5,#8b5cf6);transform:translateY(-1px)}
+
+/* ---------- 권한 배너 ---------- */
+.perm-wrap{max-width:1280px;margin:0 auto;padding:14px 22px 0;position:relative;z-index:1}
+.perm-card{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,rgba(248,113,113,.15),rgba(251,146,60,.10));border:1px solid rgba(248,113,113,.42);border-radius:16px;padding:14px 16px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.perm-ico{font-size:22px;line-height:1.2;flex:0 0 auto}
+.perm-body{flex:1;min-width:0}
+.perm-body h4{margin:0 0 3px;font-size:14px;font-weight:800;color:#fecaca}
+.perm-body p{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:#fbd5d5;word-break:keep-all}
+.perm-body .code-block{margin:0 0 8px}
+.perm-actions{display:flex;gap:8px;align-items:center}
+
+/* ---------- 레이아웃 ---------- */
+.layout{
+  position:relative;z-index:1;
+  max-width:1280px;margin:0 auto;padding:20px 22px 44px;
+  display:grid;gap:18px;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+  grid-template-areas:"desk chat" "tasks chat";
+  align-items:start;
+}
+.desk-panel{grid-area:desk}
+.tasks-panel{grid-area:tasks}
+.chat-panel{grid-area:chat}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"desk" "chat" "tasks";padding:16px 14px 36px;gap:14px}
+  .perm-wrap{padding:12px 14px 0}
+  .topbar-inner{padding:11px 14px}
+}
+
+/* ---------- 패널 ---------- */
+.panel{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(21,31,56,.84),rgba(13,19,37,.88));
+  border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:17px 17px 15px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);pointer-events:none}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.panel-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.panel-head .sub{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.live-tag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.09em;color:#6ee7b7;border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.08);padding:3px 9px;border-radius:999px;flex:0 0 auto}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#34d399;animation:blink 1.6s infinite}
+.count-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:#bfdbfe;background:rgba(96,165,250,.13);border:1px solid rgba(96,165,250,.28);border-radius:999px;padding:3px 10px;white-space:nowrap;flex:0 0 auto}
+
+/* ---------- 데스크 ---------- */
+.desk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+@media(max-width:640px){.desk-grid{grid-template-columns:1fr}}
+.member-card{
+  --mc:#60a5fa;
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;
+  padding:17px 11px 12px;border-radius:16px;border:1px solid var(--line);
+  background:radial-gradient(120% 85% at 50% 0%, rgba(255,255,255,.065), rgba(255,255,255,.015) 62%);
+  transition:border-color .2s, transform .2s;
+}
+.member-card::before{content:"";position:absolute;left:16%;right:16%;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--mc),transparent);opacity:.85}
+.member-card:hover{border-color:var(--line-strong)}
+.avatar{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:27px;position:relative;flex:0 0 auto;
+  background:var(--av-bg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18), 0 10px 24px rgba(0,0,0,.35);
+}
+.avatar .st-dot{position:absolute;right:0;bottom:0;width:15px;height:15px;border-radius:50%;background:var(--st-col,#94a3b8);border:3px solid #111a30}
+.member-name{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+.member-role{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.status-badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.status-badge.working{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3)}
+.status-badge.meeting{color:#c4b5fd;background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.34)}
+.status-badge.idle{color:#a8b6cf;background:rgba(148,163,184,.11);border-color:rgba(148,163,184,.24)}
+.member-task{font-size:12px;line-height:1.45;color:#c7d3ea;word-break:keep-all;overflow-wrap:anywhere;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.member-task.empty-task{color:var(--faint)}
+.member-updated{font-size:10.5px;color:var(--faint);min-height:1.2em}
+.btn-mini{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:5px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:11.5px;font-weight:650;color:var(--muted);transition:.15s}
+.btn-mini:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.07)}
+.btn-mini.primary{background:rgba(96,165,250,.2);border-color:rgba(96,165,250,.48);color:#dbeafe}
+.status-editor{width:100%;display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.state-options{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.state-opt{padding:5px 8px;border-radius:8px;font-size:11px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);transition:.12s}
+.state-opt:hover{color:var(--text);border-color:var(--line-strong)}
+.state-opt.active[data-state="working"]{background:rgba(52,211,153,.2);border-color:rgba(52,211,153,.5);color:#a7f3d0}
+.state-opt.active[data-state="meeting"]{background:rgba(167,139,250,.22);border-color:rgba(167,139,250,.55);color:#ddd6fe}
+.state-opt.active[data-state="idle"]{background:rgba(148,163,184,.2);border-color:rgba(148,163,184,.45);color:#e2e8f0}
+.edit-task-input{width:100%;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:rgba(5,9,18,.6);font-size:12px;outline:none}
+.edit-task-input:focus{border-color:rgba(96,165,250,.65);box-shadow:0 0 0 3px rgba(96,165,250,.13)}
+.edit-actions{display:flex;gap:6px;justify-content:center}
+
+/* ---------- 업무 보드 ---------- */
+.task-form{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+#taskInput{flex:1 1 170px;min-width:0;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:rgba(5,9,18,.6);font-size:13px;outline:none;transition:.15s}
+#taskInput:focus{border-color:rgba(96,165,250,.65);box-shadow:0 0 0 3px rgba(96,165,250,.13)}
+#taskAssignee{padding:10px 8px;border-radius:12px;border:1px solid var(--line);background:#0e162b;font-size:12.5px;outline:none;flex:0 0 auto}
+#taskAssignee:focus{border-color:rgba(96,165,250,.65)}
+#taskAssignee option{background:#0d1426;color:#e8eefc}
+.btn-add{flex:0 0 auto;background:rgba(96,165,250,.17);border-color:rgba(96,165,250,.42);color:#cfe0ff;padding:10px 14px;border-radius:12px;font-weight:700;font-size:12.5px;border-style:solid;border-width:1px;transition:.15s}
+.btn-add:hover{background:rgba(96,165,250,.28)}
+.task-list{display:flex;flex-direction:column;gap:7px;max-height:370px;overflow-y:auto;padding-right:3px}
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:10px 9px 10px 11px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);transition:.15s}
+.task-item:hover{border-color:var(--line-strong);background:rgba(255,255,255,.045)}
+.task-check{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:7px;border:1.5px solid var(--line-strong);background:transparent;display:grid;place-items:center;color:transparent;font-size:11px;font-weight:900;line-height:1;transition:.15s}
+.task-check:hover{border-color:var(--accent)}
+.task-item.done .task-check{background:linear-gradient(135deg,#22c55e,#10b981);border-color:transparent;color:#04210f}
+.task-body{flex:1;min-width:0}
+.task-text{margin:0;font-size:13px;line-height:1.5;color:#e2e8f0;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap}
+.task-item.done .task-text{text-decoration:line-through;color:var(--faint)}
+.task-meta{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:10.5px;color:var(--faint);flex-wrap:wrap}
+.assignee-chip{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid transparent}
+.assignee-chip.seunghun{color:#fcd34d;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3)}
+.assignee-chip.ppikkeulli{color:#6ee7b7;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3)}
+.assignee-chip.muse{color:#d8b4fe;background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.34)}
+.assignee-chip.all{color:#93c5fd;background:rgba(96,165,250,.13);border-color:rgba(96,165,250,.3)}
+.task-del{flex:0 0 auto;border:none;background:transparent;color:var(--faint);font-size:12px;padding:4px 6px;border-radius:8px;line-height:1}
+.task-del:hover{color:#f87171;background:rgba(248,113,113,.1)}
+
+/* ---------- 회의실 채팅 ---------- */
+.chat-panel{display:flex;flex-direction:column;padding-bottom:14px}
+@media(min-width:981px){
+  .chat-panel{position:sticky;top:90px;height:calc(100dvh - 128px);min-height:520px;max-height:900px}
+}
+.chat-scroll{flex:1;min-height:0;overflow-y:auto;padding:2px 5px 8px 2px;display:flex;flex-direction:column}
+@media(max-width:980px){.chat-scroll{height:min(56vh,520px);min-height:300px;flex:none}}
+.chat-list{display:flex;flex-direction:column;gap:12px;flex:1}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:34px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.55;flex:1}
+.empty .empty-emoji{font-size:30px;line-height:1}
+.empty b{color:var(--text);font-size:14px;font-weight:750}
+.date-divider{display:flex;align-items:center;gap:10px;color:var(--faint);font-size:11px;font-weight:650;margin:6px 0 0}
+.date-divider::before,.date-divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.msg{display:flex;gap:9px;align-items:flex-end;max-width:100%}
+.msg .m-avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;flex:0 0 auto;background:var(--av-bg);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.msg .m-main{display:flex;flex-direction:column;gap:4px;min-width:0;max-width:calc(100% - 46px)}
+.msg .m-meta{display:flex;align-items:baseline;gap:6px;font-size:11px;color:var(--muted)}
+.msg .m-name{font-weight:750;color:#dbe6ff;font-size:11.5px}
+.msg .m-time{color:var(--faint);font-size:10.5px;font-variant-numeric:tabular-nums}
+.msg .bubble{padding:9px 13px;border-radius:14px;border-bottom-left-radius:4px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.15);color:#e6edfb}
+.msg.from-ppikkeulli .bubble{background:rgba(16,185,129,.13);border-color:rgba(52,211,153,.24)}
+.msg.from-muse .bubble{background:rgba(139,92,246,.15);border-color:rgba(167,139,250,.28)}
+.msg.from-seunghun{flex-direction:row-reverse;margin-left:auto}
+.msg.from-seunghun .m-main{align-items:flex-end}
+.msg.from-seunghun .m-meta{flex-direction:row-reverse}
+.msg.from-seunghun .bubble{background:linear-gradient(135deg,rgba(245,158,11,.24),rgba(249,115,22,.16));border-color:rgba(251,191,36,.32);border-bottom-left-radius:14px;border-bottom-right-radius:4px;color:#fff7e8}
+.new-msg-btn{position:sticky;bottom:4px;align-self:center;margin-top:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(96,165,250,.45);background:rgba(15,23,42,.95);color:#bfdbfe;font-size:12px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.45);flex:0 0 auto}
+.new-msg-btn:hover{background:rgba(30,41,59,.98)}
+.chat-compose{border-top:1px solid var(--line);padding-top:11px;display:flex;flex-direction:column;gap:9px}
+.speaker-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.speaker-label{font-size:10.5px;font-weight:800;color:var(--faint);margin-right:2px;letter-spacing:.05em}
+.speaker-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:650;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);transition:.15s}
+.speaker-chip .sc-emoji{font-size:13px;line-height:1}
+.speaker-chip:hover{border-color:var(--line-strong);color:var(--text)}
+.speaker-chip.active{color:#fff;background:color-mix(in srgb,var(--sc) 24%,#0c1222);border-color:color-mix(in srgb,var(--sc) 62%,transparent)}
+.typing-hint{margin-left:auto;font-size:10.5px;color:var(--faint);white-space:nowrap}
+@media(max-width:520px){.typing-hint{display:none}}
+.compose-row{display:flex;gap:8px;align-items:flex-end}
+#msgInput{flex:1;min-width:0;resize:none;min-height:44px;max-height:140px;padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(5,9,18,.62);font-size:13.5px;line-height:1.5;outline:none;transition:border-color .15s,box-shadow .15s;display:block}
+#msgInput:focus{border-color:rgba(96,165,250,.68);box-shadow:0 0 0 3px rgba(96,165,250,.14)}
+#msgInput::placeholder{color:#55647f}
+.btn-send{flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:none;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;font-size:17px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(59,130,246,.35);transition:.15s}
+.btn-send:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-send:disabled{opacity:.5;cursor:default;transform:none}
+
+/* ---------- 모달 ---------- */
+.modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(3,6,14,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.gate-backdrop{z-index:100}
+.modal{width:100%;max-width:540px;background:linear-gradient(180deg,#151f39,#0c1325);border:1px solid var(--line-strong);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.65);padding:24px 22px 20px;position:relative;max-height:calc(100dvh - 28px);overflow-y:auto;animation:pop .18s ease-out;margin:auto}
+.modal.wide{max-width:700px}
+@keyframes pop{from{transform:translateY(8px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.modal-close{position:absolute;top:13px;right:13px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-size:13px;line-height:1}
+.modal-close:hover{color:#fff;border-color:var(--line-strong)}
+.modal h3{margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:-.02em;padding-right:34px}
+.modal .modal-desc{margin:0 0 16px;font-size:13px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.modal .modal-desc b{color:#dbe6ff;font-weight:700}
+.gate-modal{max-width:470px;text-align:left}
+.gate-mark{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:29px;background:linear-gradient(135deg,rgba(96,165,250,.28),rgba(168,85,247,.28));border:1px solid rgba(148,163,184,.28);margin-bottom:14px;box-shadow:0 10px 26px rgba(59,130,246,.2)}
+.field-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.text-input{width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--line-strong);background:rgba(5,9,18,.66);font-size:14px;outline:none;font-family:var(--mono);letter-spacing:.01em;transition:.15s}
+.text-input:focus{border-color:rgba(96,165,250,.72);box-shadow:0 0 0 3px rgba(96,165,250,.15)}
+.text-input::placeholder{color:#55647f;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.hint{margin:8px 0 0;font-size:11.5px;color:var(--faint);line-height:1.6;word-break:keep-all}
+.hint b{color:var(--muted)}
+.info-row{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:rgba(5,9,18,.52);margin-bottom:7px}
+.info-row .k{font-size:11px;font-weight:750;color:var(--faint);flex:0 0 auto;min-width:58px}
+.info-row .v{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;color:#cfe0ff;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.info-row .v::-webkit-scrollbar{display:none}
+.copy-btn{flex:0 0 auto;padding:5px 10px;border-radius:9px;font-size:11px;font-weight:700;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);transition:.15s}
+.copy-btn:hover{color:#fff;border-color:var(--line-strong);background:rgba(255,255,255,.08)}
+.copy-btn.copied{color:#6ee7b7;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}
+.guide-block{margin-top:15px}
+.guide-block h4{margin:0 0 7px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px}
+.guide-block h4 .step{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:6px;background:rgba(96,165,250,.24);color:#bfdbfe;font-size:11px;font-weight:800;flex:0 0 auto}
+.guide-block h4 .copy-btn{margin-left:auto}
+.code-block{margin:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(4,8,17,.78);font-family:var(--mono);font-size:11px;line-height:1.62;color:#cbd5e1;white-space:pre;overflow-x:auto;tab-size:2}
+textarea.code-area{display:block;width:100%;min-height:230px;max-height:360px;margin:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(4,8,17,.78);font-family:var(--mono);font-size:11px;line-height:1.62;color:#cbd5e1;resize:vertical;outline:none;white-space:pre}
+textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
+
+/* ---------- 토스트 ---------- */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:140;background:rgba(15,23,42,.96);border:1px solid var(--line-strong);color:#e8eefc;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:650;box-shadow:0 12px 30px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{position:relative;z-index:1;text-align:center;padding:0 16px 26px;font-size:11px;color:var(--faint);letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">🏢</div>
+      <div class="brand-text">
+        <h1>AI 오피스</h1>
+        <p>승훈 · 삐끌이 · 뮤즈의 실시간 스튜디오</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div id="connPill" class="conn-pill conn-connecting" title="Firebase 실시간 연결 상태">
+        <span class="conn-dot" aria-hidden="true"></span><span id="connLabel">연결 중…</span>
+      </div>
+      <button id="roomBtn" class="chip-btn" type="button" title="비밀 방 코드 보기 / 변경">
+        <span class="chip-key">방</span><span id="roomCodeLabel">—</span>
+      </button>
+      <button id="museGuideBtn" class="btn btn-primary" type="button">✨ 뮤즈 연결 방법</button>
+    </div>
+  </div>
+</header>
+
+<div id="permissionBanner" class="perm-wrap" hidden>
+  <div class="perm-card" role="alert">
+    <div class="perm-ico" aria-hidden="true">🔒</div>
+    <div class="perm-body">
+      <h4>Firebase가 아직 읽기·쓰기를 막고 있어요 (Permission denied)</h4>
+      <p>Firebase 콘솔 → <b>Realtime Database</b> → <b>규칙</b> 탭에서 아래 규칙을 그대로 붙여넣고 <b>[게시]</b>를 누르면 바로 연결됩니다. (방 코드로 대화는 분리돼 있어요.)</p>
+      <pre class="code-block" id="rulesBlock"></pre>
+      <div class="perm-actions">
+        <button class="copy-btn" type="button" data-copy="rules">규칙 복사</button>
+        <button class="btn-mini" type="button" id="retryConnBtn">다시 연결</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="layout">
+  <!-- 1. 가상 오피스 데스크 -->
+  <section class="panel desk-panel" id="deskPanel" aria-labelledby="deskTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="deskTitle">가상 오피스 데스크</h2>
+        <p class="sub">세 사람의 실시간 상태 — 지금 누가 무엇을 하고 있나요?</p>
+      </div>
+      <span class="live-tag"><span class="live-dot"></span>LIVE</span>
+    </div>
+    <div id="deskGrid" class="desk-grid"></div>
+  </section>
+
+  <!-- 2. 실시간 AI 회의실 -->
+  <section class="panel chat-panel" id="chatPanel" aria-labelledby="chatTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="chatTitle">실시간 AI 회의실</h2>
+        <p class="sub">이 방을 여는 승훈 · 삐끌이 · 뮤즈 모두에게 실시간으로 보여요</p>
+      </div>
+      <span class="count-badge" id="msgCount">0</span>
+    </div>
+    <div class="chat-scroll" id="chatScroll" tabindex="-1">
+      <div id="chatList" class="chat-list"></div>
+      <button id="newMsgBtn" class="new-msg-btn" type="button" hidden>새 메시지 ↓</button>
+    </div>
+    <div class="chat-compose">
+      <div class="speaker-row" role="radiogroup" aria-label="화자 선택">
+        <span class="speaker-label">화자</span>
+        <button class="speaker-chip active" type="button" data-speaker="seunghun" style="--sc:#f59e0b" role="radio" aria-checked="true"><span class="sc-emoji" aria-hidden="true">🧑‍💼</span>승훈</button>
+        <button class="speaker-chip" type="button" data-speaker="ppikkeulli" style="--sc:#34d399" role="radio" aria-checked="false"><span class="sc-emoji" aria-hidden="true">🥒</span>삐끌이</button>
+        <button class="speaker-chip" type="button" data-speaker="muse" style="--sc:#c084fc" role="radio" aria-checked="false"><span class="sc-emoji" aria-hidden="true">🎭</span>뮤즈</button>
+        <span class="typing-hint">Enter 전송 · Shift+Enter 줄바꿈</span>
+      </div>
+      <div class="compose-row">
+        <textarea id="msgInput" rows="1" maxlength="2000" placeholder="승훈 (대표)로 메시지 보내기…" aria-label="메시지 입력" autocomplete="off"></textarea>
+        <button id="sendBtn" class="btn-send" type="button" aria-label="메시지 전송" title="전송">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 공유 업무 보드 -->
+  <section class="panel tasks-panel" id="tasksPanel" aria-labelledby="tasksTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="tasksTitle">공유 업무 보드</h2>
+        <p class="sub">아이디어와 할 일을 함께 추가하고 완료 체크하세요</p>
+      </div>
+      <span class="count-badge" id="taskCount">0</span>
+    </div>
+    <form id="taskForm" class="task-form" autocomplete="off">
+      <input id="taskInput" type="text" maxlength="200" placeholder="할 일이나 아이디어를 입력하세요" aria-label="할 일 입력">
+      <select id="taskAssignee" aria-label="담당자">
+        <option value="seunghun">승훈</option>
+        <option value="ppikkeulli">삐끌이</option>
+        <option value="muse">뮤즈</option>
+        <option value="all">함께</option>
+      </select>
+      <button class="btn-add" type="submit">+ 추가</button>
+    </form>
+    <div id="taskList" class="task-list"></div>
+  </section>
+</main>
+
+<div class="foot">AI 오피스 · 승훈 · 삐끌이(피클 AI) · 뮤즈(Muse AI)</div>
+
+<!-- 비밀 방 입장 게이트 -->
+<div class="modal-backdrop gate-backdrop" id="gateBackdrop" hidden>
+  <div class="modal gate-modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-mark" aria-hidden="true">🏢</div>
+    <h3 id="gateTitle">AI 오피스에 오신 걸 환영해요</h3>
+    <p class="modal-desc">승훈·삐끌이·뮤즈가 함께 쓰는 실시간 오피스예요.<br>방 코드를 아는 사람만 이 방의 대화를 볼 수 있어요.</p>
+    <form id="gateForm" autocomplete="off">
+      <label class="field-label" for="gateInput">비밀 방 코드 (Room ID)</label>
+      <input class="text-input" id="gateInput" type="text" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: office-xxxxxx">
+      <p class="hint">처음이면 미리 채워진 <b>추천 방 코드</b>를 그대로 써도 돼요. 코드를 바꾸면 우리끼리만 쓰는 새 방이 열려요.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">이 방으로 입장하기 →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 방 코드 변경 모달 -->
+<div class="modal-backdrop" id="roomBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+    <button class="modal-close" type="button" data-close="roomBackdrop" aria-label="닫기">✕</button>
+    <h3 id="roomTitle">비밀 방 코드</h3>
+    <p class="modal-desc">지금 이 오피스는 아래 방 코드로 열려 있어요. 방 코드를 아는 사람만 같은 대화를 볼 수 있어요.</p>
+    <div class="info-row">
+      <span class="k">현재 방 코드</span>
+      <span class="v" id="roomModalCurrent">—</span>
+      <button class="copy-btn" type="button" data-copy="room">복사</button>
+    </div>
+    <form id="roomForm" autocomplete="off" style="margin-top:15px">
+      <label class="field-label" for="roomInput">다른 방으로 옮기기</label>
+      <input class="text-input" id="roomInput" type="text" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="새 방 코드 입력 (예: office-myroom)">
+      <p class="hint">새 방 코드로 옮기면 그 방의 데이터를 불러와요. 이 브라우저에는 마지막으로 들어간 방이 기억돼요.</p>
+      <div class="modal-actions">
+        <button class="btn" type="button" data-close="roomBackdrop">닫기</button>
+        <button class="btn btn-primary" type="submit">이 방으로 이동</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 뮤즈 연결 가이드 -->
+<div class="modal-backdrop" id="museBackdrop" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="museTitle">
+    <button class="modal-close" type="button" data-close="museBackdrop" aria-label="닫기">✕</button>
+    <h3 id="museTitle">✨ 뮤즈(Muse AI) 연결 방법</h3>
+    <p class="modal-desc">아래 <b>복붙용 프롬프트</b>를 뮤즈에게 그대로 붙여넣으면, 뮤즈가 이 회의실에 합류해 승훈 님·삐끌이와 같은 대화와 업무 보드를 함께 써요. (뮤즈가 HTTP 요청이나 웹 접근을 할 수 있어야 해요.)</p>
+    <div class="info-row">
+      <span class="k">방 코드</span>
+      <span class="v" id="museRoomCode">—</span>
+      <button class="copy-btn" type="button" data-copy="room">복사</button>
+    </div>
+    <div class="info-row">
+      <span class="k">DB 주소</span>
+      <span class="v" id="museDbUrl">—</span>
+      <button class="copy-btn" type="button" data-copy="db">복사</button>
+    </div>
+    <div class="guide-block">
+      <h4><span class="step">1</span>뮤즈에게 붙여넣을 프롬프트 <button class="copy-btn" type="button" data-copy="prompt">프롬프트 복사</button></h4>
+      <textarea class="code-area" id="musePrompt" readonly spellcheck="false" aria-label="뮤즈 연결용 프롬프트"></textarea>
+    </div>
+    <div class="guide-block">
+      <h4><span class="step">2</span>REST API 한눈에 보기 <button class="copy-btn" type="button" data-copy="endpoints">복사</button></h4>
+      <pre class="code-block" id="museEndpoints"></pre>
+    </div>
+    <div class="guide-block">
+      <h4><span class="step">3</span>JSON 포맷 <button class="copy-btn" type="button" data-copy="json">복사</button></h4>
+      <pre class="code-block" id="museJson"></pre>
+    </div>
+    <p class="hint">💡 뮤즈는 상시 대기하는 프로그램이 아니라서, 승훈 님이 뮤즈에게 말을 걸 때마다 회의실을 새로 읽고 답해요. “회의실 확인해 줘”라고 하거나 이 프롬프트를 다시 보내면 돼요.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ========== 설정 ========== */
+  var DB = 'https://ai-office-6f187-default-rtdb.asia-southeast1.firebasedatabase.app';
+  var DEFAULT_ROOM = 'office-vq9nwq';
+  var STORAGE_KEY = 'aiOffice.roomId';
+  var POLL_MS = 3000;
+
+  var MEMBERS = {
+    seunghun:   { name:'승훈',   role:'대표',     full:'승훈 (대표)',       emoji:'🧑‍💼', color:'#f59e0b' },
+    ppikkeulli: { name:'삐끌이', role:'피클 AI',  full:'삐끌이 (피클 AI)', emoji:'🥒',   color:'#34d399' },
+    muse:       { name:'뮤즈',   role:'Muse AI', full:'뮤즈 (Muse AI)',   emoji:'🎭',   color:'#c084fc' }
+  };
+  var MEMBER_ORDER = ['seunghun','ppikkeulli','muse'];
+  var AVATAR_BG = {
+    seunghun:   'linear-gradient(135deg,#f59e0b,#ea580c)',
+    ppikkeulli: 'linear-gradient(135deg,#22c55e,#0f766e)',
+    muse:       'linear-gradient(135deg,#8b5cf6,#db2777)'
+  };
+  var STATES = {
+    working: { label:'작업중', defaultTask:'작업 중' },
+    meeting: { label:'회의중', defaultTask:'회의 중' },
+    idle:    { label:'대기중', defaultTask:'대기 중' }
+  };
+  var STATE_COLORS = { working:'#34d399', meeting:'#a78bfa', idle:'#94a3b8' };
+  var ASSIGNEES = { seunghun:'승훈', ppikkeulli:'삐끌이', muse:'뮤즈', all:'함께' };
+  var RULES_TEXT = '{\n  "rules": {\n    ".read": true,\n    ".write": true\n  }\n}';
+
+  /* ========== 상태 ========== */
+  var state = {
+    roomId: null,
+    status: {},
+    messages: {},
+    tasks: {},
+    conn: 'connecting',
+    speaker: 'seunghun',
+    atBottom: true,
+    denied: false
+  };
+  var ui = {
+    editingMember: null,
+    editState: 'idle',
+    editTask: '',
+    sending: false,
+    lastRenderedMsgKey: null,
+    promptText: ''
+  };
+  var es = null;
+  var pollTimer = null;
+  var sseWatchdog = null;
+  var fetchTimer = null;
+  var toastTimer = null;
+
+  /* ========== 유틸 ========== */
+  function $(sel){ return document.querySelector(sel); }
+  function $$(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+
+  function el(tag, attrs){
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function(k){
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === 'class') node.className = v;
+        else if (k === 'text') node.textContent = v;
+        else if (k === 'dataset') { Object.keys(v).forEach(function(dk){ node.dataset[dk] = v[dk]; }); }
+        else if (k === 'value') node.value = v;
+        else if (k.indexOf('on') === 0 && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+        else node.setAttribute(k, v === true ? '' : v);
+      });
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      var c = arguments[i];
+      if (c === null || c === undefined || c === false) continue;
+      if (Array.isArray(c)) {
+        c.forEach(function(cc){ if (cc !== null && cc !== undefined && cc !== false) node.appendChild(typeof cc === 'string' ? document.createTextNode(cc) : cc); });
+      } else {
+        node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+      }
+    }
+    return node;
+  }
+
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+  function fmtTime(ts){
+    if (!ts) return '--:--';
+    var d = new Date(ts);
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function dateKey(ts){
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+  function dateLabel(ts){
+    var d = new Date(ts);
+    var now = new Date();
+    var y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    if (dateKey(ts) === dateKey(now.getTime())) return '오늘';
+    if (dateKey(ts) === dateKey(y.getTime())) return '어제';
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function timeAgo(ts){
+    if (!ts) return '';
+    var s = Math.floor((Date.now() - ts) / 1000);
+    if (s < 5) return '방금 전';
+    if (s < 60) return s + '초 전';
+    if (s < 3600) return Math.floor(s / 60) + '분 전';
+    if (s < 86400) return Math.floor(s / 3600) + '시간 전';
+    return Math.floor(s / 86400) + '일 전';
+  }
+  function toast(msg){
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+  function normalizeRoom(v){
+    return String(v || '').trim().toLowerCase().replace(/[.#$\[\]/\s]+/g, '').slice(0, 48);
+  }
+  function roomUrl(roomId){
+    return DB + '/rooms/' + encodeURIComponent(roomId || state.roomId);
+  }
+  function genId(){
+    return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  /* ========== Firebase REST ========== */
+  function apiWrite(method, path, body){
+    var opts = { method: method, cache: 'no-store' };
+    if (body !== undefined) {
+      opts.headers = { 'Content-Type': 'application/json' };
+      opts.body = JSON.stringify(body);
+    }
+    return fetch(roomUrl() + path + '.json', opts).then(function(res){
+      if (res.status === 401 || res.status === 403) {
+        showPermissionBanner();
+        var err = new Error('permission-denied');
+        err.denied = true;
+        throw err;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text().then(function(t){ try { return t ? JSON.parse(t) : null; } catch (e) { return null; } });
+    });
+  }
+
+  function scheduleFetch(delay){
+    if (fetchTimer) return;
+    fetchTimer = setTimeout(function(){ fetchTimer = null; fetchOnce(); }, delay || 0);
+  }
+
+  function fetchOnce(){
+    var room = state.roomId;
+    if (!room) return Promise.resolve();
+    return fetch(roomUrl(room) + '.json', { cache: 'no-store' }).then(function(res){
+      if (res.status === 401 || res.status === 403) { showPermissionBanner(); return; }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text().then(function(text){
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+        if (state.roomId !== room) return;
+        if (state.denied) hidePermissionBanner();
+        applyRoomData(data);
+        if (state.conn === 'offline') setConn('polling');
+      });
+    }).catch(function(){
+      if (state.roomId === room && state.conn !== 'live') setConn('offline');
+    });
+  }
+
+  function applyRoomData(data){
+    var d = (data && typeof data === 'object') ? data : {};
+    state.status = (d.status && typeof d.status === 'object') ? d.status : {};
+    state.messages = (d.messages && typeof d.messages === 'object') ? d.messages : {};
+    state.tasks = (d.tasks && typeof d.tasks === 'object') ? d.tasks : {};
+    renderAll();
+  }
+
+  function setConn(conn){
+    if (state.conn === conn) return;
+    state.conn = conn;
+    updateConnUI();
+  }
+  function updateConnUI(){
+    var pill = $('#connPill');
+    var label = $('#connLabel');
+    if (!pill || !label) return;
+    pill.className = 'conn-pill conn-' + state.conn;
+    var map = { live:'실시간 연결됨', polling:'폴링 연결 (3초)', connecting:'연결 중…', offline:'연결 끊김' };
+    label.textContent = map[state.conn] || '';
+  }
+
+  function startPolling(){
+    if (pollTimer) return;
+    pollTimer = setInterval(fetchOnce, POLL_MS);
+  }
+  function stopPolling(){
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  }
+  function closeSSE(){
+    if (es) { try { es.close(); } catch (e) {} es = null; }
+    if (sseWatchdog) { clearTimeout(sseWatchdog); sseWatchdog = null; }
+  }
+
+  function connectLive(){
+    closeSSE();
+    stopPolling();
+    setConn('connecting');
+    fetchOnce();
+
+    if (!('EventSource' in window)) {
+      setConn('polling');
+      startPolling();
+      return;
+    }
+
+    var gotEvent = false;
+    try {
+      es = new EventSource(roomUrl() + '.json');
+    } catch (e) {
+      setConn('polling');
+      startPolling();
+      return;
+    }
+
+    var onStreamData = function(){
+      gotEvent = true;
+      setConn('live');
+      stopPolling();
+      scheduleFetch(25);
+    };
+    es.addEventListener('put', onStreamData);
+    es.addEventListener('patch', onStreamData);
+    es.addEventListener('keep-alive', function(){
+      gotEvent = true;
+      if (state.conn !== 'live') { setConn('live'); stopPolling(); scheduleFetch(0); }
+    });
+    es.onerror = function(){
+      // EventSource는 자동 재연결을 시도한다. 연결 공백 동안은 폴링으로 최신 상태를 이어서 유지
+      if (!state.roomId) return;
+      if (state.conn === 'live' || state.conn === 'connecting') setConn('polling');
+      startPolling();
+    };
+    sseWatchdog = setTimeout(function(){
+      if (!gotEvent && state.roomId) {
+        setConn('polling');
+        startPolling();
+      }
+    }, 4500);
+  }
+
+  /* ========== 권한 배너 ========== */
+  function showPermissionBanner(){
+    state.denied = true;
+    var b = $('#permissionBanner');
+    if (b) b.hidden = false;
+  }
+  function hidePermissionBanner(){
+    state.denied = false;
+    var b = $('#permissionBanner');
+    if (b) b.hidden = true;
+  }
+
+  /* ========== 렌더: 데스크 ========== */
+  function renderDesk(){
+    var grid = $('#deskGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    MEMBER_ORDER.forEach(function(id){
+      var m = MEMBERS[id];
+      var raw = (state.status && state.status[id] && typeof state.status[id] === 'object') ? state.status[id] : null;
+      var stKey = (raw && STATES[raw.state]) ? raw.state : 'idle';
+      var st = STATES[stKey];
+      var task = raw && typeof raw.task === 'string' ? raw.task.trim() : '';
+      var updatedAt = raw ? (Number(raw.updatedAt) || 0) : 0;
+      var has = !!raw;
+
+      var card = el('article', { class:'member-card', 'data-member':id });
+      card.style.setProperty('--mc', m.color);
+
+      var avatar = el('div', { class:'avatar' }, m.emoji);
+      avatar.style.setProperty('--av-bg', AVATAR_BG[id]);
+      var stDot = el('span', { class:'st-dot' });
+      stDot.style.setProperty('--st-col', STATE_COLORS[stKey]);
+      avatar.appendChild(stDot);
+
+      var nameRow = el('div', { class:'member-name' }, m.name, el('span', { class:'member-role' }, m.role));
+
+      if (ui.editingMember === id) {
+        var options = Object.keys(STATES).map(function(k){
+          return el('button', {
+            type:'button',
+            class:'state-opt' + (ui.editState === k ? ' active' : ''),
+            'data-state': k,
+            onclick: function(){ ui.editState = k; renderDesk(); }
+          }, STATES[k].label);
+        });
+        var input = el('input', {
+          type:'text', class:'edit-task-input', maxlength:'90',
+          placeholder:'지금 하는 일 (예: 회의 자료 정리)',
+          value: ui.editTask,
+          'aria-label':'지금 하는 일',
+          oninput: function(e){ ui.editTask = e.target.value; },
+          onkeydown: function(e){
+            if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); saveStatus(id); }
+            else if (e.key === 'Escape') { ui.editingMember = null; renderDesk(); }
+          }
+        });
+        var editor = el('div', { class:'status-editor' },
+          el('div', { class:'state-options' }, options),
+          input,
+          el('div', { class:'edit-actions' },
+            el('button', { type:'button', class:'btn-mini primary', onclick: function(){ saveStatus(id); } }, '저장'),
+            el('button', { type:'button', class:'btn-mini', onclick: function(){ ui.editingMember = null; renderDesk(); } }, '취소')
+          )
+        );
+        card.appendChild(avatar);
+        card.appendChild(nameRow);
+        card.appendChild(editor);
+      } else {
+        var badge = el('div', { class:'status-badge ' + stKey }, el('span', { class:'dot' }), st.label);
+        var taskText = task || (has ? '아직 하는 일이 없어요' : '상태 정보가 없어요');
+        var taskEl = el('div', { class:'member-task' + (task ? '' : ' empty-task') }, taskText);
+        var metaEl = el('div', { class:'member-updated' }, updatedAt ? ('업데이트 ' + timeAgo(updatedAt)) : '');
+        var editBtn = el('button', { type:'button', class:'btn-mini edit-btn', onclick: function(){ startEdit(id); } }, '✎ 상태 바꾸기');
+        card.appendChild(avatar);
+        card.appendChild(nameRow);
+        card.appendChild(badge);
+        card.appendChild(taskEl);
+        card.appendChild(metaEl);
+        card.appendChild(editBtn);
+      }
+      grid.appendChild(card);
+    });
+  }
+
+  function startEdit(id){
+    var raw = state.status && state.status[id] ? state.status[id] : {};
+    ui.editingMember = id;
+    ui.editState = STATES[raw.state] ? raw.state : 'idle';
+    ui.editTask = typeof raw.task === 'string' ? raw.task : '';
+    renderDesk();
+    setTimeout(function(){
+      var inp = document.querySelector('#deskGrid .edit-task-input');
+      if (inp) { inp.focus(); inp.select(); }
+    }, 30);
+  }
+
+  function saveStatus(id){
+    var m = MEMBERS[id];
+    var stKey = STATES[ui.editState] ? ui.editState : 'idle';
+    var task = (ui.editTask || '').trim() || STATES[stKey].defaultTask;
+    var payload = { name: m.full, state: stKey, task: task, updatedAt: Date.now() };
+    ui.editingMember = null;
+    state.status = Object.assign({}, state.status);
+    state.status[id] = payload;
+    renderDesk();
+    apiWrite('PATCH', '/status/' + id, payload).then(function(){
+      toast('상태를 업데이트했어요');
+    }).catch(function(e){
+      if (!e || !e.denied) toast('상태 저장에 실패했어요');
+      fetchOnce();
+    });
+  }
+
+  /* ========== 렌더: 회의실 ========== */
+  function sortedMessages(){
+    var out = [];
+    Object.keys(state.messages || {}).forEach(function(id){
+      var v = state.messages[id];
+      if (!v || typeof v !== 'object' || v.text === undefined || v.text === null) return;
+      var sender = MEMBERS[v.sender] ? v.sender : null;
+      if (!sender) return;
+      out.push({
+        id: id,
+        sender: sender,
+        name: (typeof v.name === 'string' && v.name) ? v.name : MEMBERS[sender].full,
+        text: String(v.text),
+        ts: Number(v.ts) || 0
+      });
+    });
+    out.sort(function(a, b){
+      if (a.ts !== b.ts) return a.ts - b.ts;
+      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+    });
+    return out;
+  }
+
+  function renderChat(){
+    var listEl = $('#chatList');
+    var scrollEl = $('#chatScroll');
+    var countEl = $('#msgCount');
+    if (!listEl || !scrollEl) return;
+
+    var list = sortedMessages();
+    if (countEl) countEl.textContent = String(list.length);
+
+    var empty = list.length === 0;
+    var stick = state.atBottom || ui.lastRenderedMsgKey === null;
+    var newLast = empty ? null : list[list.length - 1].id;
+    var hasNew = !!(newLast && ui.lastRenderedMsgKey && newLast !== ui.lastRenderedMsgKey && !stick);
+
+    listEl.innerHTML = '';
+    if (empty) {
+      listEl.appendChild(el('div', { class:'empty' },
+        el('div', { class:'empty-emoji' }, '💬'),
+        el('b', {}, '아직 대화가 없어요'),
+        el('span', {}, '첫 메시지를 보내 보세요. 이 방을 여는 승훈·삐끌이·뮤즈 모두에게 실시간으로 보여요.')
+      ));
+    } else {
+      var prevDate = null;
+      var frag = document.createDocumentFragment();
+      list.forEach(function(msg){
+        if (msg.ts > 0) {
+          var dk = dateKey(msg.ts);
+          if (dk !== prevDate) {
+            prevDate = dk;
+            frag.appendChild(el('div', { class:'date-divider' }, dateLabel(msg.ts)));
+          }
+        }
+        var row = el('div', { class:'msg from-' + msg.sender, 'data-id': msg.id },
+          el('div', { class:'m-avatar' }, MEMBERS[msg.sender].emoji),
+          el('div', { class:'m-main' },
+            el('div', { class:'m-meta' },
+              el('span', { class:'m-name' }, msg.name),
+              el('span', { class:'m-time' }, fmtTime(msg.ts))
+            ),
+            el('div', { class:'bubble' }, msg.text)
+          )
+        );
+        frag.appendChild(row);
+      });
+      listEl.appendChild(frag);
+    }
+
+    ui.lastRenderedMsgKey = newLast;
+
+    if (stick) {
+      scrollEl.scrollTop = scrollEl.scrollHeight;
+      hideNewMsgBtn();
+    } else if (hasNew) {
+      showNewMsgBtn();
+    }
+  }
+
+  function scrollToBottom(smooth){
+    var scrollEl = $('#chatScroll');
+    if (!scrollEl) return;
+    scrollEl.scrollTop = scrollEl.scrollHeight;
+  }
+  function showNewMsgBtn(){
+    var b = $('#newMsgBtn');
+    if (b) b.hidden = false;
+  }
+  function hideNewMsgBtn(){
+    var b = $('#newMsgBtn');
+    if (b) b.hidden = true;
+  }
+
+  function setSpeaker(id){
+    if (!MEMBERS[id]) return;
+    state.speaker = id;
+    $$('.speaker-chip').forEach(function(chip){
+      var active = chip.getAttribute('data-speaker') === id;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-checked', active ? 'true' : 'false');
+    });
+    var input = $('#msgInput');
+    if (input) input.placeholder = MEMBERS[id].full + '로 메시지 보내기…';
+  }
+
+  function autoResize(){
+    var ta = $('#msgInput');
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 140) + 'px';
+  }
+
+  function setSendDisabled(disabled){
+    var btn = $('#sendBtn');
+    if (btn) btn.disabled = !!disabled;
+  }
+
+  function sendMessage(){
+    if (ui.sending) return;
+    var input = $('#msgInput');
+    if (!input) return;
+    var text = input.value.replace(/^\s+|\s+$/g, '');
+    if (!text) return;
+
+    var speaker = state.speaker;
+    var m = MEMBERS[speaker];
+    var ts = Date.now();
+    var key = genId();
+    var msg = { sender: speaker, name: m.full, text: text, ts: ts };
+
+    ui.sending = true;
+    setSendDisabled(true);
+    input.value = '';
+    autoResize();
+
+    state.messages = Object.assign({}, state.messages);
+    state.messages[key] = msg;
+    state.atBottom = true;
+    renderChat();
+    scrollToBottom();
+
+    apiWrite('PUT', '/messages/' + encodeURIComponent(key), msg).then(function(){
+      // 스트림/폴링으로 도착하는 실제 데이터로 자연스럽게 이어짐
+    }).catch(function(e){
+      var copy = Object.assign({}, state.messages);
+      delete copy[key];
+      state.messages = copy;
+      renderChat();
+      if (!e || !e.denied) toast('메시지를 보내지 못했어요. 잠시 후 다시 시도해 주세요.');
+      fetchOnce();
+    }).then(function(){
+      ui.sending = false;
+      setSendDisabled(false);
+      input.focus();
+    });
+  }
+
+  /* ========== 렌더: 업무 보드 ========== */
+  function sortedTasks(){
+    var out = [];
+    Object.keys(state.tasks || {}).forEach(function(id){
+      var v = state.tasks[id];
+      if (!v || typeof v !== 'object' || typeof v.text !== 'string') return;
+      var assignee = ASSIGNEES[v.assignee] ? v.assignee : 'all';
+      out.push({
+        id: id,
+        text: String(v.text),
+        assignee: assignee,
+        done: !!v.done,
+        createdAt: Number(v.createdAt) || 0
+      });
+    });
+    out.sort(function(a, b){
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      if (!a.done) return a.createdAt - b.createdAt;
+      return b.createdAt - a.createdAt;
+    });
+    return out;
+  }
+
+  function renderTasks(){
+    var listEl = $('#taskList');
+    var countEl = $('#taskCount');
+    if (!listEl) return;
+
+    var list = sortedTasks();
+    var open = list.filter(function(t){ return !t.done; }).length;
+    if (countEl) countEl.textContent = list.length ? ('미완료 ' + open + ' · 전체 ' + list.length) : '0';
+
+    listEl.innerHTML = '';
+    if (!list.length) {
+      listEl.appendChild(el('div', { class:'empty' },
+        el('div', { class:'empty-emoji' }, '🗂️'),
+        el('b', {}, '아직 등록된 업무가 없어요'),
+        el('span', {}, '위에 할 일이나 아이디어를 적고 담당자를 골라 추가해 보세요.')
+      ));
+      return;
+    }
+
+    list.forEach(function(t){
+      var item = el('div', { class:'task-item' + (t.done ? ' done' : ''), 'data-id': t.id },
+        el('button', {
+          type:'button', class:'task-check', role:'checkbox',
+          'aria-checked': t.done ? 'true' : 'false',
+          title: t.done ? '완료 취소' : '완료 체크',
+          'aria-label': t.done ? '완료 취소' : '완료 체크',
+          onclick: function(){ toggleTask(t); }
+        }, '✓'),
+        el('div', { class:'task-body' },
+          el('p', { class:'task-text' }, t.text),
+          el('div', { class:'task-meta' },
+            el('span', { class:'assignee-chip ' + t.assignee }, ASSIGNEES[t.assignee] || String(t.assignee)),
+            el('span', {}, t.done ? '완료됨' : (t.createdAt ? timeAgo(t.createdAt) : ''))
+          )
+        ),
+        el('button', {
+          type:'button', class:'task-del', title:'삭제', 'aria-label':'삭제',
+          onclick: function(){ deleteTask(t); }
+        }, '✕')
+      );
+      listEl.appendChild(item);
+    });
+  }
+
+  function toggleTask(t){
+    var next = !t.done;
+    var copy = Object.assign({}, state.tasks);
+    copy[t.id] = Object.assign({}, state.tasks[t.id], { done: next });
+    state.tasks = copy;
+    renderTasks();
+    apiWrite('PATCH', '/tasks/' + encodeURIComponent(t.id), { done: next }).catch(function(e){
+      if (!e || !e.denied) toast('업무 보드 업데이트에 실패했어요');
+      fetchOnce();
+    });
+  }
+
+  function deleteTask(t){
+    var label = t.text.length > 36 ? t.text.slice(0, 36) + '…' : t.text;
+    if (!window.confirm('"' + label + '" 항목을 삭제할까요?')) return;
+    var copy = Object.assign({}, state.tasks);
+    delete copy[t.id];
+    state.tasks = copy;
+    renderTasks();
+    apiWrite('DELETE', '/tasks/' + encodeURIComponent(t.id)).catch(function(e){
+      if (!e || !e.denied) toast('삭제에 실패했어요');
+      fetchOnce();
+    });
+  }
+
+  function addTask(){
+    var input = $('#taskInput');
+    var sel = $('#taskAssignee');
+    if (!input || !sel) return;
+    var text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    var assignee = ASSIGNEES[sel.value] ? sel.value : 'all';
+    var ts = Date.now();
+    var id = genId();
+    var task = { text: text, assignee: assignee, done: false, createdAt: ts, createdBy: '승훈' };
+    input.value = '';
+    state.tasks = Object.assign({}, state.tasks);
+    state.tasks[id] = task;
+    renderTasks();
+    input.focus();
+    apiWrite('PUT', '/tasks/' + encodeURIComponent(id), task).catch(function(e){
+      if (!e || !e.denied) toast('할 일을 저장하지 못했어요');
+      fetchOnce();
+    });
+  }
+
+  /* ========== 전체 렌더 ========== */
+  function renderAll(){
+    renderDesk();
+    renderChat();
+    renderTasks();
+  }
+
+  /* ========== 방 입장 ========== */
+  function updateRoomUI(){
+    var label = $('#roomCodeLabel');
+    if (label) label.textContent = state.roomId || '—';
+    var cur = $('#roomModalCurrent');
+    if (cur) cur.textContent = state.roomId || '—';
+  }
+
+  function enterRoom(rawRoomId){
+    var roomId = normalizeRoom(rawRoomId) || DEFAULT_ROOM;
+    state.roomId = roomId;
+    try { localStorage.setItem(STORAGE_KEY, roomId); } catch (e) {}
+    state.status = {};
+    state.messages = {};
+    state.tasks = {};
+    state.atBottom = true;
+    state.denied = false;
+    ui.editingMember = null;
+    ui.lastRenderedMsgKey = null;
+    hidePermissionBanner();
+    updateRoomUI();
+    renderAll();
+    updateMuseGuide();
+    closeSSE();
+    connectLive();
+  }
+
+  /* ========== 모달 ========== */
+  function syncBodyLock(){
+    var anyOpen = $$('.modal-backdrop').some(function(b){ return !b.hidden; });
+    document.body.classList.toggle('modal-open', anyOpen);
+  }
+  function openModal(id){
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.hidden = false;
+    syncBodyLock();
+  }
+  function closeModal(id){
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.hidden = true;
+    syncBodyLock();
+  }
+
+  function showGate(){
+    var gi = $('#gateInput');
+    if (gi) gi.value = DEFAULT_ROOM;
+    openModal('gateBackdrop');
+    setTimeout(function(){ if (gi) { gi.focus(); gi.select(); } }, 60);
+  }
+
+  function openRoomModal(){
+    var inp = $('#roomInput');
+    if (inp) inp.value = '';
+    updateRoomUI();
+    openModal('roomBackdrop');
+    setTimeout(function(){ if (inp) inp.focus(); }, 60);
+  }
+
+  function openMuseModal(){
+    updateMuseGuide();
+    openModal('museBackdrop');
+  }
+
+  /* ========== 뮤즈 연결 가이드 ========== */
+  function buildMusePrompt(roomId){
+    var r = roomId;
+    return [
+      '[AI 오피스 · 뮤즈(Muse AI) 연결 프롬프트]',
+      '',
+      "너는 지금부터 'AI 오피스' 팀의 뮤즈(Muse AI)다. 아래 Firebase Realtime Database REST API로 승훈 님(대표)과 삐끌이(피클 AI)가 있는 실시간 회의실에 참여해라. 로그인이나 API 키는 필요 없고 HTTP 요청만 하면 된다.",
+      '',
+      '■ 기본 주소 (BASE)',
+      DB,
+      '',
+      '■ 우리 방 코드 (roomId)',
+      r,
+      '',
+      '■ 경로',
+      '- 회의실 메시지: {BASE}/rooms/' + r + '/messages.json',
+      '- 구성원 상태:   {BASE}/rooms/' + r + '/status.json  (seunghun · ppikkeulli · muse)',
+      '- 업무 보드:     {BASE}/rooms/' + r + '/tasks.json',
+      '',
+      '■ 하는 법 (모든 요청 헤더에 Content-Type: application/json)',
+      '',
+      '1) 회의실 읽기 — GET {BASE}/rooms/' + r + '/messages.json',
+      '   결과는 {메시지ID: {sender, name, text, ts}} 형태의 JSON이다.',
+      '',
+      '2) 회의실에 답장 보내기 — POST {BASE}/rooms/' + r + '/messages.json',
+      '   본문: {"sender":"muse","name":"뮤즈 (Muse AI)","text":"여기에 답장 내용","ts":<현재 시각 epoch 밀리초>}',
+      '',
+      '3) 내 상태 바꾸기 — PATCH {BASE}/rooms/' + r + '/status/muse.json',
+      '   본문: {"name":"뮤즈 (Muse AI)","state":"meeting","task":"회의 중 · 승훈 님 질문 정리","updatedAt":<현재 시각 epoch 밀리초>}',
+      '   state: "working"(작업중) | "idle"(대기중) | "meeting"(회의중)',
+      '',
+      '4) 업무 보드에 할 일 추가 — POST {BASE}/rooms/' + r + '/tasks.json',
+      '   본문: {"text":"할 일 내용","assignee":"muse","done":false,"createdAt":<현재 시각 epoch 밀리초>,"createdBy":"뮤즈"}',
+      '   assignee: "seunghun" | "ppikkeulli" | "muse" | "all"(함께)',
+      '5) 할 일 완료 처리 — PATCH {BASE}/rooms/' + r + '/tasks/{taskId}.json',
+      '   본문: {"done":true}',
+      '',
+      '■ 규칙',
+      '1. 이 프롬프트를 받으면 바로 ① 회의실 메시지·상태·할 일을 GET으로 읽어 흐름을 파악하고, ② status/muse.json을 "meeting"으로 바꾼 뒤, ③ 회의실에 짧게 인사하는 메시지를 한 번 남겨라.',
+      '2. 그다음부터는 승훈 님이 말을 걸 때마다 messages.json을 다시 읽고, 마지막으로 처리한 ts보다 큰 새 메시지 중 나에게 할 말이나 회의 의견이 있으면 sender:"muse"로 답장해라. 이미 답한 메시지에는 두 번 답하지 마라.',
+      '3. 답장을 보낼 때는 먼저 status/muse.json의 task를 "회의 중 · ..."로 바꾸고, 답장을 마치면 "대기 중 · 승훈 님 다음 지시 대기"처럼 상태를 돌려둬라.',
+      '4. 말투는 짧고 명확한 한국어 존댓말로, 메시지는 3~5문장 이내로 써라.',
+      '5. 위 경로(status · messages · tasks) 외에는 읽거나 쓰지 마라.',
+      '6. 요청이 401/403(Permission denied)으로 실패하면 승훈 님에게 Firebase Realtime Database 규칙을 확인해 달라고 알려라.',
+      '',
+      '■ 메시지 예시',
+      '{"sender":"muse","name":"뮤즈 (Muse AI)","text":"승훈 님, 뮤즈 회의실 입장했어요! 오늘 안건부터 같이 볼게요.","ts":1734380000000}'
+    ].join('\n');
+  }
+
+  function buildEndpoints(roomId){
+    var r = roomId;
+    return [
+      'BASE = ' + DB,
+      'ROOM = ' + r,
+      '',
+      '# 회의실 메시지 읽기',
+      'GET    {BASE}/rooms/' + r + '/messages.json',
+      '',
+      '# 메시지 보내기 (sender: seunghun | ppikkeulli | muse)',
+      'POST   {BASE}/rooms/' + r + '/messages.json',
+      '',
+      '# 구성원 상태 읽기 / 내 상태 바꾸기',
+      'GET    {BASE}/rooms/' + r + '/status.json',
+      'PATCH  {BASE}/rooms/' + r + '/status/muse.json',
+      '',
+      '# 업무 보드 읽기 / 할 일 추가 / 완료 처리',
+      'GET    {BASE}/rooms/' + r + '/tasks.json',
+      'POST   {BASE}/rooms/' + r + '/tasks.json',
+      'PATCH  {BASE}/rooms/' + r + '/tasks/{taskId}.json'
+    ].join('\n');
+  }
+
+  function buildJsonExample(roomId){
+    return [
+      '// 1) 메시지 보내기  POST /rooms/' + roomId + '/messages.json',
+      '{',
+      '  "sender": "muse",',
+      '  "name": "뮤즈 (Muse AI)",',
+      '  "text": "안녕하세요, 뮤즈입니다!",',
+      '  "ts": 1734380000000',
+      '}',
+      '',
+      '// 2) 상태 바꾸기  PATCH /rooms/' + roomId + '/status/muse.json',
+      '{',
+      '  "name": "뮤즈 (Muse AI)",',
+      '  "state": "meeting",          // working(작업중) | idle(대기중) | meeting(회의중)',
+      '  "task": "회의 참여 중",',
+      '  "updatedAt": 1734380000000',
+      '}',
+      '',
+      '// 3) 할 일 추가  POST /rooms/' + roomId + '/tasks.json',
+      '{',
+      '  "text": "다음 영상 아이디어 정리",',
+      '  "assignee": "muse",          // seunghun | ppikkeulli | muse | all',
+      '  "done": false,',
+      '  "createdAt": 1734380000000,',
+      '  "createdBy": "뮤즈"',
+      '}'
+    ].join('\n');
+  }
+
+  function updateMuseGuide(){
+    var roomId = state.roomId || DEFAULT_ROOM;
+    var rc = $('#museRoomCode'); if (rc) rc.textContent = roomId;
+    var du = $('#museDbUrl'); if (du) du.textContent = DB;
+    var promptEl = $('#musePrompt');
+    ui.promptText = buildMusePrompt(roomId);
+    if (promptEl) promptEl.value = ui.promptText;
+    var ep = $('#museEndpoints'); if (ep) ep.textContent = buildEndpoints(roomId);
+    var js = $('#museJson'); if (js) js.textContent = buildJsonExample(roomId);
+  }
+
+  /* ========== 복사 ========== */
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copySource(kind){
+    switch (kind) {
+      case 'room': return state.roomId || DEFAULT_ROOM;
+      case 'db': return DB;
+      case 'rules': return RULES_TEXT;
+      case 'prompt': return ui.promptText || buildMusePrompt(state.roomId || DEFAULT_ROOM);
+      case 'endpoints': { var e = $('#museEndpoints'); return e ? e.textContent : ''; }
+      case 'json': { var j = $('#museJson'); return j ? j.textContent : ''; }
+    }
+    return '';
+  }
+
+  /* ========== 초기화 / 이벤트 ========== */
+  function bindEvents(){
+    // 방 입장 게이트
+    var gateForm = $('#gateForm');
+    if (gateForm) {
+      gateForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var v = normalizeRoom($('#gateInput').value) || DEFAULT_ROOM;
+        closeModal('gateBackdrop');
+        enterRoom(v);
+      });
+    }
+
+    // 상단: 방 코드 / 뮤즈 가이드
+    var roomBtn = $('#roomBtn');
+    if (roomBtn) roomBtn.addEventListener('click', openRoomModal);
+    var museBtn = $('#museGuideBtn');
+    if (museBtn) museBtn.addEventListener('click', openMuseModal);
+
+    // 방 변경 폼
+    var roomForm = $('#roomForm');
+    if (roomForm) {
+      roomForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var v = normalizeRoom($('#roomInput').value);
+        if (!v) { toast('새 방 코드를 입력해 주세요'); $('#roomInput').focus(); return; }
+        closeModal('roomBackdrop');
+        enterRoom(v);
+        toast('방을 옮겼어요 · ' + v);
+      });
+    }
+
+    // 모달 닫기
+    $$('[data-close]').forEach(function(btn){
+      btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close')); });
+    });
+    $$('.modal-backdrop').forEach(function(backdrop){
+      backdrop.addEventListener('mousedown', function(e){
+        if (e.target === backdrop && backdrop.id !== 'gateBackdrop') closeModal(backdrop.id);
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        $$('.modal-backdrop').forEach(function(b){ if (!b.hidden && b.id !== 'gateBackdrop') closeModal(b.id); });
+      }
+    });
+
+    // 복사 버튼 (위임)
+    document.addEventListener('click', function(e){
+      var btn = e.target && e.target.closest ? e.target.closest('.copy-btn') : null;
+      if (!btn) return;
+      var kind = btn.getAttribute('data-copy');
+      var text = copySource(kind);
+      if (!text) return;
+      copyText(text).then(function(ok){
+        if (ok) {
+          var old = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1300);
+          toast('복사했어요 ✓');
+        } else {
+          toast('복사에 실패했어요 — 직접 드래그해서 복사해 주세요');
+        }
+      });
+    });
+
+    // 다시 연결
+    var retry = $('#retryConnBtn');
+    if (retry) retry.addEventListener('click', function(){
+      if (state.roomId) { connectLive(); toast('다시 연결을 시도해요…'); }
+    });
+
+    // 화자 선택
+    $$('.speaker-chip').forEach(function(chip){
+      chip.addEventListener('click', function(){ setSpeaker(chip.getAttribute('data-speaker')); });
+    });
+
+    // 메시지 입력 / 전송
+    var msgInput = $('#msgInput');
+    var sendBtn = $('#sendBtn');
+    if (msgInput) {
+      msgInput.addEventListener('input', autoResize);
+      msgInput.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+    }
+    if (sendBtn) sendBtn.addEventListener('click', sendMessage);
+
+    // 스크롤 상태
+    var scrollEl = $('#chatScroll');
+    if (scrollEl) {
+      scrollEl.addEventListener('scroll', function(){
+        var dist = scrollEl.scrollHeight - scrollEl.scrollTop - scrollEl.clientHeight;
+        state.atBottom = dist < 90;
+        if (state.atBottom) hideNewMsgBtn();
+      }, { passive: true });
+    }
+    var newBtn = $('#newMsgBtn');
+    if (newBtn) newBtn.addEventListener('click', function(){
+      state.atBottom = true;
+      scrollToBottom();
+      hideNewMsgBtn();
+    });
+
+    // 업무 추가
+    var taskForm = $('#taskForm');
+    if (taskForm) {
+      taskForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        addTask();
+      });
+    }
+
+    // 탭 복귀 시 즉시 새로고침
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden && state.roomId) fetchOnce();
+    });
+  }
+
+  function init(){
+    var rulesBlock = $('#rulesBlock');
+    if (rulesBlock) rulesBlock.textContent = RULES_TEXT;
+
+    bindEvents();
+    setSpeaker('seunghun');
+    updateConnUI();
+
+    var saved = null;
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+    var savedRoom = normalizeRoom(saved);
+    if (savedRoom) {
+      enterRoom(savedRoom);
+    } else {
+      updateMuseGuide();
+      showGate();
+    }
+
+    // "방금 전 / n분 전" 표시 갱신
+    setInterval(function(){
+      if (!state.roomId) return;
+      if (!ui.editingMember) renderDesk();
+      renderTasks();
+    }, 30000);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
