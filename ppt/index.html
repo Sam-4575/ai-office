@@ -107,8 +107,8 @@ h2 .acc{color:var(--blue)}
 .shot{border-radius:10px;border:1px solid #d6e2ea;background:#eef2f9;overflow:hidden;box-shadow:0 12px 26px rgba(16,41,60,.12);position:relative}
 .shot img{display:block;max-width:none}
 /* 앱 화면이 프레임을 가득 채우도록 흰 여백을 잘라 확대한다 */
-.shot.zoom-tl img{position:absolute;left:50%;top:0;width:166%;height:auto;transform:translateX(-50%)}
-.shot.zoom-right img{position:absolute;right:0;top:0;height:100%;width:auto}
+.shot.zoom-fit img{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%)}
+
 .shot.wide{width:100%}
 .shot .cap{position:absolute;left:10px;bottom:10px;background:rgba(10,42,68,.86);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;padding:5px 9px;border-radius:6px}
 
@@ -310,11 +310,11 @@ body:hover .ui,.ui:focus-within{opacity:1}
       </div>
       <div class="shots">
         <figure>
-          <div class="shot zoom-tl"><img src="assets/01_PC_첫화면_현장결제형.png" alt="데모 v2 PC 첫 화면 — 오늘의 운영 보드와 차량배차표(한국어)"></div>
+          <div class="shot zoom-fit"><img src="assets/01_PC_첫화면_현장결제형.png" alt="데모 v2 PC 첫 화면 — 오늘의 운영 보드와 차량배차표(한국어)"></div>
           <figcaption><i>KR</i> 사장님 화면 — 오늘 출발·당일 변경·배차표</figcaption>
         </figure>
         <figure>
-          <div class="shot zoom-tl"><img src="assets/03_PC_EN_배차표.png" alt="데모 v2 PC 화면 — 영문(EN) 배차표"></div>
+          <div class="shot zoom-fit"><img src="assets/03_PC_EN_배차표.png" alt="데모 v2 PC 화면 — 영문(EN) 배차표"></div>
           <figcaption><i>EN</i> 기사님께 보내는 영문 배차표</figcaption>
         </figure>
       </div>
@@ -348,7 +348,7 @@ body:hover .ui,.ui:focus-within{opacity:1}
           <div class="kakao">말로 꺼내기 어려운 정산은 <b>앱 알림</b>과 <b>미수금 화면 캡처 카톡 전송</b>으로 바꿉니다. 화면이 요청하고, 사장님은 웃으며 보내면 됩니다.</div>
         </div>
         <div class="side">
-          <div class="shot zoom-tl"><img src="assets/02_PC_정산형_금액숨김.png" alt="데모 v2 — 15일·말일 정산형 모드에서 미수금 금액이 숨겨진 화면"></div>
+          <div class="shot zoom-fit"><img src="assets/02_PC_정산형_금액숨김.png" alt="데모 v2 — 15일·말일 정산형 모드에서 미수금 금액이 숨겨진 화면"></div>
           <p class="note">15일·말일 정산형 — 평소엔 금액 대신 ‘다음 정산일 D-15’만</p>
         </div>
       </div>
