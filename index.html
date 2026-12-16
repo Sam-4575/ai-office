@@ -794,7 +794,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
         var badge = el('div', { class:'status-badge ' + stKey }, el('span', { class:'dot' }), st.label);
         var taskText = task || (has ? '아직 하는 일이 없어요' : '상태 정보가 없어요');
         var taskEl = el('div', { class:'member-task' + (task ? '' : ' empty-task') }, taskText);
-        var metaEl = el('div', { class:'member-updated' }, updatedAt ? ('업데이트 ' + timeAgo(updatedAt)) : '');
+        var metaEl = el('div', { class:'member-updated', 'data-ts': updatedAt || '' }, updatedAt ? ('업데이트 ' + timeAgo(updatedAt)) : '');
         var editBtn = el('button', { type:'button', class:'btn-mini edit-btn', onclick: function(){ startEdit(id); } }, '✎ 상태 바꾸기');
         card.appendChild(avatar);
         card.appendChild(nameRow);
@@ -1049,7 +1049,7 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
           el('p', { class:'task-text' }, t.text),
           el('div', { class:'task-meta' },
             el('span', { class:'assignee-chip ' + t.assignee }, ASSIGNEES[t.assignee] || String(t.assignee)),
-            el('span', {}, t.done ? '완료됨' : (t.createdAt ? timeAgo(t.createdAt) : ''))
+            el('span', { class:'task-time', 'data-ts': t.done ? '' : (t.createdAt || '') }, t.done ? '완료됨' : (t.createdAt ? timeAgo(t.createdAt) : ''))
           )
         ),
         el('button', {
@@ -1468,12 +1468,18 @@ textarea.code-area:focus{border-color:rgba(96,165,250,.55)}
       showGate();
     }
 
-    // "방금 전 / n분 전" 표시 갱신
-    setInterval(function(){
-      if (!state.roomId) return;
-      if (!ui.editingMember) renderDesk();
-      renderTasks();
-    }, 30000);
+    // "방금 전 / n분 전" 표시만 갱신 (DOM을 다시 그리지 않아 클릭·포커스를 방해하지 않음)
+    setInterval(refreshTimes, 30000);
+  }
+
+  function refreshTimes(){
+    var els = document.querySelectorAll('[data-ts]');
+    for (var i = 0; i < els.length; i++) {
+      var ts = Number(els[i].getAttribute('data-ts')) || 0;
+      if (!ts) continue;
+      var prefix = els[i].classList.contains('member-updated') ? '업데이트 ' : '';
+      els[i].textContent = prefix + timeAgo(ts);
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
