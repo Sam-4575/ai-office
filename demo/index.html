@@ -151,6 +151,7 @@ h1,h2,h3,p{margin:0}
 .tbl tr:last-child td{border-bottom:0}
 .tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl .strong{font-weight:800}
+.tbl .nw{white-space:nowrap}
 .tbl .sub{font-size:11.5px;color:var(--faint);font-weight:600}
 .dategroup{margin-bottom:14px}
 .dategroup:last-child{margin-bottom:0}
@@ -731,8 +732,8 @@ footer{margin-top:18px;text-align:center;color:var(--faint);font-size:11.5px;lin
         var s = slot(b.slot);
         var h = HOTELS[b.hotel];
         return '<tr>' +
-          '<td data-l="타임" class="strong">' + s.kr + '</td>' +
-          '<td data-l="거래처">' + esc(b.agency) + '</td>' +
+          '<td data-l="타임" class="strong nw">' + s.kr + '</td>' +
+          '<td data-l="거래처" class="nw">' + esc(b.agency) + '</td>' +
           '<td data-l="호텔">' + h.kr + '<div class="sub">' + (b.hotel==='M' ? '현장 미팅' : '픽업 ' + pickup(b)) + '</div></td>' +
           '<td data-l="인원">성인 ' + b.adults + ' · 아동 ' + b.children + ' · 유아 ' + b.infants +
             (b.guides ? ' <span class="sub">+가이드 ' + b.guides + '</span>' : '') + '</td>' +
