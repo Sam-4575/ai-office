@@ -113,16 +113,16 @@ h2 .acc{color:var(--blue)}
 .shot .cap{position:absolute;left:10px;bottom:10px;background:rgba(10,42,68,.86);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;padding:5px 9px;border-radius:6px}
 
 /* ---------- slide 4 ---------- */
-.pointrow{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.pointrow{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
 .point{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 15px;font-size:14px;font-weight:700;color:#2c4a5e;display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
 .point b{color:var(--blue)}
 .point .k{width:7px;height:7px;border-radius:50%;background:var(--orange);flex:0 0 auto}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;flex:1;min-height:0}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;flex:1;min-height:0}
 .shots figure{display:flex;flex-direction:column;min-height:0}
 .shots .shot{flex:1;min-height:0}
 .shots figcaption{margin-top:9px;font-size:12.5px;color:var(--muted);font-weight:600;display:flex;gap:7px;align-items:center}
 .shots figcaption i{font-style:normal;font-weight:800;color:#fff;background:var(--blue);border-radius:4px;padding:2px 6px;font-size:10.5px;letter-spacing:.04em}
-.proof{margin-top:20px;background:var(--navy);color:#fff;border-radius:12px;padding:16px 22px;display:flex;align-items:center;gap:14px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.proof{margin-top:16px;background:var(--navy);color:#fff;border-radius:12px;padding:15px 22px;display:flex;align-items:center;gap:14px;font-size:16px;font-weight:800;letter-spacing:-.02em}
 .proof .live{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#0a2a44;background:#7fe0a8;padding:5px 10px;border-radius:999px;flex:0 0 auto}
 .proof .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#0f6b3c}
 
@@ -141,7 +141,7 @@ h2 .acc{color:var(--blue)}
 .kakao{margin-top:auto;background:var(--orange-l);border:1px solid #ffd9a3;border-radius:12px;padding:14px 18px;font-size:13.8px;line-height:1.6;color:#6b4a10;font-weight:600}
 .kakao b{color:#4a3200}
 .side{display:flex;flex-direction:column;min-height:0}
-.side .shot{flex:1;min-height:0}
+.side .shot{height:392px;flex:0 0 auto}
 .side .note{margin-top:10px;font-size:12.5px;color:var(--muted);font-weight:600;text-align:center}
 
 /* ---------- slide 6 ---------- */
@@ -310,11 +310,11 @@ body:hover .ui,.ui:focus-within{opacity:1}
       </div>
       <div class="shots">
         <figure>
-          <div class="shot zoom-tl"><img src="assets/01_PC_첫화면_현장결제형.png" alt="데모 v2 PC 첫 화면 — 오늘의 운영 보드와 차량배차표(한국어)"><span class="cap">KR · 오늘의 운영 보드</span></div>
+          <div class="shot zoom-tl"><img src="assets/01_PC_첫화면_현장결제형.png" alt="데모 v2 PC 첫 화면 — 오늘의 운영 보드와 차량배차표(한국어)"></div>
           <figcaption><i>KR</i> 사장님 화면 — 오늘 출발·당일 변경·배차표</figcaption>
         </figure>
         <figure>
-          <div class="shot zoom-tl"><img src="assets/03_PC_EN_배차표.png" alt="데모 v2 PC 화면 — 영문(EN) 배차표"><span class="cap">EN · 기사님 전송용</span></div>
+          <div class="shot zoom-tl"><img src="assets/03_PC_EN_배차표.png" alt="데모 v2 PC 화면 — 영문(EN) 배차표"></div>
           <figcaption><i>EN</i> 기사님께 보내는 영문 배차표</figcaption>
         </figure>
       </div>
@@ -348,7 +348,7 @@ body:hover .ui,.ui:focus-within{opacity:1}
           <div class="kakao">말로 꺼내기 어려운 정산은 <b>앱 알림</b>과 <b>미수금 화면 캡처 카톡 전송</b>으로 바꿉니다. 화면이 요청하고, 사장님은 웃으며 보내면 됩니다.</div>
         </div>
         <div class="side">
-          <div class="shot zoom-right"><img src="assets/02_PC_정산형_금액숨김.png" alt="데모 v2 — 15일·말일 정산형 모드에서 미수금 금액이 숨겨진 화면"><span class="cap">정산형 · 금액 숨김 중</span></div>
+          <div class="shot zoom-tl"><img src="assets/02_PC_정산형_금액숨김.png" alt="데모 v2 — 15일·말일 정산형 모드에서 미수금 금액이 숨겨진 화면"></div>
           <p class="note">15일·말일 정산형 — 평소엔 금액 대신 ‘다음 정산일 D-15’만</p>
         </div>
       </div>
