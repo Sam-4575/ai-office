@@ -16,8 +16,11 @@
 
 ## 비밀 방(방 코드)
 
-- 공개 저장소이므로, 주소만 아는 사람이 바로 들어오지 못하게 **방 코드(Room ID)**로 방을 나눕니다.
-- 처음 열면 추천 방 코드가 미리 입력된 입장 화면이 뜨고, 한 번 입장한 방 코드는 브라우저(`localStorage`)에 기억됩니다.
+- 공개 저장소이므로, 주소만 아는 사람이 바로 들어오지 못하게 **방 코드(Room ID)**로 방을 나눕니다. 저장소 코드에는 실제 방 코드가 들어 있지 않습니다.
+- 입장 방법은 세 가지입니다.
+  1. `?room=회의실코드` 파라미터가 있는 주소로 열기 (예: `https://sam-4575.github.io/ai-office/?room=<회의실 코드>`) — 처음 들어간 코드는 브라우저(`localStorage`)에 저장됩니다.
+  2. 파라미터가 없으면 브라우저에 기억된 마지막 방으로 바로 입장합니다.
+  3. 둘 다 없으면 **회의실 코드 입력 화면**이 떠서 코드를 직접 입력해 입장합니다. (기본값·예시로 실제 코드가 채워지지 않습니다.)
 - 방 코드는 상단 `방` 칩을 눌러 확인·변경·복사할 수 있습니다.
 - 데이터 경로: `/rooms/{roomId}/status`, `/rooms/{roomId}/messages`, `/rooms/{roomId}/tasks`
 
@@ -26,7 +29,7 @@
 ```json
 {
   "rooms": {
-    "office-vq9nwq": {
+    "{roomId}": {
       "status": {
         "seunghun":   { "name": "승훈 (대표)", "state": "idle", "task": "AI 오피스 첫 입장 대기 중", "updatedAt": 1734380000000 },
         "ppikkeulli": { "name": "삐끌이 (피클 AI)", "state": "working", "task": "AI 오피스 배포 완료 · 뮤즈 초대 준비", "updatedAt": 1734380000000 },
@@ -56,13 +59,19 @@
 
 ## Firebase 규칙
 
-Realtime Database → 규칙 탭에 아래를 붙여넣고 게시하면 됩니다. (방 코드를 아는 사람만 대화를 보도록 화면에서 방을 분리하지만, DB 규칙 자체는 읽기/쓰기가 열린 테스트 모드입니다.)
+Realtime Database → 규칙 탭에 아래를 붙여넣고 게시하면 됩니다. `{roomId}` 자리에 **지금 쓰는 우리 방 코드**를 넣으세요. 이 규칙은 그 방만 읽기·쓰기를 열고 나머지 방과 방 목록(`/rooms`)은 모두 막습니다. (앱의 `Permission denied` 배너에 현재 접속한 방 코드로 채워진 규칙이 자동으로 표시됩니다.)
 
 ```json
 {
   "rules": {
-    ".read": true,
-    ".write": true
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "{roomId}": {
+        ".read": true,
+        ".write": true
+      }
+    }
   }
 }
 ```
