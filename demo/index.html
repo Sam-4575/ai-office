@@ -136,10 +136,10 @@ h1,h2,h3,p{margin:0}
 .kpi .v small{font-size:13px;font-weight:800;margin-left:2px;color:#c6e0f1}
 .kpi .v.money{font-size:20px}
 .kpi .s{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#a9cbe2;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi.accent{background:linear-gradient(140deg,rgba(245,158,11,.26),rgba(249,115,22,.12));border-color:rgba(245,158,11,.46)}
-.kpi.accent .k{color:#ffdca6}
-.kpi.accent .v{color:#fff2dc}
-.kpi.accent .s{color:#ffd9a3}
+.kpi.accent{background:linear-gradient(140deg,rgba(255,181,50,.36),rgba(255,120,20,.18));border-color:rgba(255,201,94,.62)}
+.kpi.accent .k{color:#ffe3b0}
+.kpi.accent .v{color:#fff8ec}
+.kpi.accent .s{color:#ffdfa8}
 .pulse{width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;animation:livePulse 1.8s infinite;flex:0 0 7px}
 
 .prodrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
@@ -1393,11 +1393,16 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
     }
 
     var head = '';
-    var empty = BOOKINGS.length ? '' :
-      '<div class="ar-empty">등록된 예약이 없습니다.<br>상단 <b>+ 새 예약 추가</b>로 직접 손님 정보를 입력해 보세요.</div>';
     if(state.arMode === 'B'){
       head = '<div class="ar-reveal-note"><span>조회 중 · 정산일 조회 모드</span>' +
         '<button class="btn ghost sm" type="button" id="arHideBtn">금액 다시 숨기기</button></div>';
+    }
+
+    if(!BOOKINGS.length){
+      body.innerHTML = head +
+        '<div class="ar-empty">등록된 예약이 없습니다.<br>상단 <b>+ 새 예약 추가</b>로 직접 손님 정보를 입력해 보세요.' +
+        '<br><span style="font-weight:600;color:#93a1b5">샘플을 다시 보려면 상단 <b>샘플 복원</b>.</span></div>';
+      return;
     }
 
     var summary =
@@ -1437,7 +1442,7 @@ footer{margin-top:20px;text-align:center;color:var(--faint);font-size:11.5px;lin
         '</div>';
     }).join('');
 
-    body.innerHTML = head + empty + summary + agencies +
+    body.innerHTML = head + summary + agencies +
       '<p class="hint">입금 확인을 체크하면 미수금 잔액이 즉시 차감됩니다. 현장결제 건은 미수금과 분리해 따로 집계합니다.</p>';
 
     syncPayboxStyle();
